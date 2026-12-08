@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delivery Assurance Control Tower · Executive Command Suite</title>
+<style>
+:root{
+  --bg:#f2f4f8;--bg2:#e8ecf3;--c:#ffffff;--c2:#f8fafc;
+  --t:#0b1220;--t2:#334155;--m:#64748b;--l:#dce2ec;--l2:#cbd5e1;
+  --ac:#0f766e;--ac-h:#0d655e;--acs:#ccfbf1;--ac-glow:rgba(15,118,110,.14);
+  --g:#15803d;--gs:#dcfce7;--a:#b45309;--as:#fef3c7;--r:#b91c1c;--rs:#fee2e2;
+  --n:#1d4ed8;--ns:#dbeafe;
+  --sh:0 1px 2px rgba(11,18,32,.04),0 6px 18px rgba(11,18,32,.04);
+  --sh-lg:0 14px 34px rgba(11,18,32,.10);
+  --rad:14px;--rad-sm:9px;
+}
+@media(prefers-color-scheme:dark){
+:root{
+  --bg:#080d16;--bg2:#0f1726;--c:#111a2b;--c2:#162238;
+  --t:#f1f5f9;--t2:#cbd5e1;--m:#8b9bb4;--l:#22304a;--l2:#2f4163;
+  --ac:#2dd4bf;--ac-h:#5eead4;--acs:rgba(45,212,191,.13);--ac-glow:rgba(45,212,191,.18);
+  --g:#4ade80;--gs:rgba(74,222,128,.13);--a:#fbbf24;--as:rgba(251,191,36,.14);--r:#f87171;--rs:rgba(248,113,113,.15);
+  --n:#60a5fa;--ns:rgba(96,165,250,.15);
+  --sh:0 1px 2px rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.35);
+  --sh-lg:0 18px 40px rgba(0,0,0,.55);
+}
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  background:radial-gradient(1100px 420px at 8% -4%,var(--ac-glow),transparent 60%),
+             radial-gradient(900px 380px at 95% 0%,rgba(59,130,246,.07),transparent 55%),
+             var(--bg);
+  color:var(--t);
+  font:400 14.5px/1.52 "Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.w{max-width:1280px;margin:0 auto;padding:20px 22px 44px}
+h1{font-size:23px;font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.2}
+h2{font-size:15.5px;font-weight:650;letter-spacing:-.015em;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+h3{font-size:13.5px;font-weight:650;margin:0 0 4px}
+.m{color:var(--m)}.t2{color:var(--t2)}a{color:var(--ac);text-decoration:none;font-weight:550}a:hover{text-decoration:underline}
+.sm{font-size:12.5px}.xs{font-size:11.5px}.num{font-variant-numeric:tabular-nums}
+
+/* Top Command Bar */
+.top{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  padding:16px 20px;border-radius:var(--rad);
+  background:var(--c);border:1px solid var(--l);box-shadow:var(--sh);margin-bottom:14px;
+}
+.brand-row{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--ac),#0284c7);color:#fff;box-shadow:0 4px 12px var(--ac-glow);
+}
+.subline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:3px}
+.tag-pill{
+  display:inline-flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;
+  font-size:11.5px;font-weight:600;background:var(--c2);color:var(--t2);border:1px solid var(--l);
+}
+.tag-pill.live{background:var(--acs);color:var(--ac);border-color:transparent}
+.tag-pill.kill{background:var(--rs);color:var(--r);border-color:transparent}
+
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select,input[type=search],input[type=text]{
+  font:inherit;color:var(--t);background:var(--c2);border:1px solid var(--l);
+  border-radius:var(--rad-sm);padding:7px 12px;transition:all .14s ease;
+}
+button{background:var(--c);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:500}
+button:hover:not(:disabled){border-color:var(--ac);background:var(--c2)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+button[aria-pressed=true],button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+@media(prefers-color-scheme:dark){button[aria-pressed=true],button.on{color:#061318}}
+button.kill[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
+button.ghost{background:transparent;border-color:transparent;color:var(--m)}
+button.ghost:hover{background:var(--c2);color:var(--t)}
+button.primary{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+@media(prefers-color-scheme:dark){button.primary{color:#061318}}
+button.primary:hover:not(:disabled){background:var(--ac-h);border-color:var(--ac-h)}
+
+/* Navigation & Filter Strip */
+.navstrip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-bottom:16px;padding:6px 8px;border-radius:12px;background:var(--c);border:1px solid var(--l);
+}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border-color:transparent;background:transparent;padding:7px 13px;border-radius:8px}
+.tabs button[aria-pressed=true]{box-shadow:0 2px 8px var(--ac-glow)}
+
+/* Cards & Grids */
+.card{
+  background:var(--c);border:1px solid var(--l);border-radius:var(--rad);
+  padding:18px;margin-bottom:14px;min-width:0;box-shadow:var(--sh);
+}
+.k{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:12px;margin-bottom:14px}
+.k .card{margin:0;position:relative;overflow:hidden}
+.k .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--l2)}
+.k .card.hi::before{background:var(--ac)}
+.k .card.warn::before{background:var(--a)}
+.k .card.crit::before{background:var(--r)}
+.k b{display:block;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:4px 0 3px}
+
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+
+/* Tables */
+.tw{overflow-x:auto;border:1px solid var(--l);border-radius:10px;background:var(--c)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--l);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--c2)}
+tbody tr.active-row{background:var(--acs)}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--m);font-weight:650;background:var(--c2);white-space:nowrap}
+
+/* Status Pills & Signal Indicators */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;letter-spacing:.01em;white-space:nowrap}
+.pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.G{background:var(--gs);color:var(--g)}
+.pill.A{background:var(--as);color:var(--a)}
+.pill.R{background:var(--rs);color:var(--r)}
+.pill.N{background:var(--ns);color:var(--n)}
+.pill.T{background:var(--acs);color:var(--ac)}
+
+.gap{display:inline-flex;align-items:center;gap:0;vertical-align:middle}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px var(--c)}
+.dot.G{background:var(--g)}.dot.A{background:var(--a)}.dot.R{background:var(--r)}
+.ln{width:24px;height:2.5px;background:var(--l2)}.ln.x{background:var(--r);height:3px}
+
+.bar{height:8px;border-radius:999px;background:var(--bg2);overflow:hidden;margin:5px 0 6px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),#0284c7);transition:width .22s ease}
+.bar.crit i{background:linear-gradient(90deg,var(--a),var(--r))}
+
+.brief{margin:6px 0 0;padding-left:18px}
+.brief li{margin-bottom:8px;line-height:1.48}
+.brief li:last-child{margin-bottom:0}
+
+/* Sliders & Replay */
+.sl{display:grid;grid-template-columns:185px 1fr 70px;gap:12px;align-items:center;margin-bottom:10px}
+.sl:last-child{margin-bottom:0}
+input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
+.big{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:12px 0 8px}
+.hide{display:none!important}
+
+/* Dimension Breakdown Chips */
+.dims{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.dim-chip{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--c2);border:1px solid var(--l);color:var(--t2)}
+
+/* Drawer / Modal Inspector */
+.drawer-bg{
+  position:fixed;inset:0;background:rgba(4,9,18,.52);backdrop-filter:blur(3px);
+  display:none;align-items:flex-start;justify-content:center;padding:42px 16px 24px;z-index:40;
+}
+.drawer-bg.open{display:flex}
+.drawer{
+  width:min(720px,100%);max-height:86vh;overflow:auto;
+  background:var(--c);border:1px solid var(--l2);border-radius:16px;box-shadow:var(--sh-lg);padding:20px 22px;
+}
+.drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--l);padding-bottom:12px;margin-bottom:14px}
+
+/* Toast */
+.toast{
+  position:fixed;right:20px;bottom:20px;z-index:50;
+  background:var(--t);color:var(--bg);padding:10px 15px;border-radius:10px;
+  font-size:13px;font-weight:550;box-shadow:var(--sh-lg);
+  transform:translateY(16px);opacity:0;pointer-events:none;transition:all .18s ease;
+}
+.toast.show{transform:translateY(0);opacity:1}
+
+.footnote{margin-top:18px;padding-top:12px;border-top:1px solid var(--l);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+@media(max-width:640px){
+  .w{padding:12px 12px 36px}
+  .sl{grid-template-columns:1fr 1fr 56px}
+  th,td{padding:8px 8px}
+}
+@media print{
+  .navstrip,.top .row,.drawer-bg,.toast,button{display:none!important}
+  body{background:#fff;color:#000}
+  .card,.tw{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="w">
+  <header class="top">
+    <div class="brand-row">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M12 12l9-5"/><path d="M12 12L3 7"/>
+        </svg>
+      </div>
+      <div>
+        <h1>Delivery Assurance Control Tower</h1>
+        <div class="subline">
+          <span class="m sm">Deal-to-recovery assurance with governed AI execution</span>
+          <span id="modeBadge" class="tag-pill live">AI-Assured Active</span>
+          <span class="tag-pill">Synthetic Reference Model</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button id="vb" onclick="setView('b')">Baseline</button>
+      <button id="va" onclick="setView('ai')">AI-assured</button>
+      <button id="kl" class="kill" onclick="toggleKill()">Human-only mode</button>
+      <button class="ghost" onclick="resetState()" title="Reset demo state">Reset</button>
+    </div>
+  </header>
+
+  <div class="navstrip">
+    <nav class="tabs" id="tb" aria-label="Workspace views"></nav>
+    <div class="row" id="portfolioControls">
+      <input id="q" type="search" placeholder="Filter program or phase…" aria-label="Filter programs" style="min-width:190px">
+      <button id="fAll" aria-pressed="true" onclick="setFilter('all')">All (6)</button>
+      <button id="fGap" aria-pressed="false" onclick="setFilter('gap')">Truth gaps</button>
+      <button id="fCrit" aria-pressed="false" onclick="setFilter('crit')">High risk</button>
+      <button class="ghost" onclick="window.print()">Print brief</button>
+    </div>
+  </div>
+
+  <main>
+    <section id="p"></section>
+
+    <section id="r" class="hide">
+      <div id="rs"></div>
+      <div class="card" id="rc">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+          <h2 style="margin:0">Intervention replay sandbox</h2>
+          <div class="row">
+            <button class="sm" onclick="preset('stabilize')">Stabilize &amp; unstick</button>
+            <button class="sm" onclick="preset('lean')">Lean cadence only</button>
+            <button class="ghost sm" onclick="preset('clear')">Clear levers</button>
+          </div>
+        </div>
+        <div class="sl"><span>Senior architects added</span><input id="ar" type="range" min="0" max="4" value="0"><b id="arv" class="num">0</b></div>
+        <div class="sl"><span>Scope deferred</span><input id="de" type="range" min="0" max="30" value="0"><b id="dev" class="num">0%</b></div>
+        <div class="sl"><span>Weekly exec cadence</span><input id="ca" type="range" min="0" max="1" value="0"><b id="cav" class="num">Off</b></div>
+      </div>
+      <div id="rr"></div>
+    </section>
+
+    <section id="l" class="hide"></section>
+    <section id="g" class="hide"></section>
+  </main>
+
+  <footer class="footnote m sm">
+    <span>Illustrative simulation. Scores, effort days, cost curves and multipliers are reference assumptions to wire to live telemetry.</span>
+    <span>Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> tabs · <kbd>Esc</kbd> close dossier</span>
+  </footer>
+</div>
+
+<!-- Program Dossier Drawer -->
+<div class="drawer-bg" id="drawerBg" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer" id="drawerBody"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=i=>document.getElementById(i);
+const STORAGE_KEY='dact.control.tower.v2';
+const W=[.3,.2,.2,.15,.15];
+const SN=['Schedule','Budget','Quality','Staffing','Sponsor'];
+const EV=[
+  'Critical path has slipped and environments are blocking integration',
+  'Spend is running ahead of earned value',
+  'Defect escape is rising after recent releases',
+  'Key architect and lead roles are vacant or part-time',
+  'Steering attendance and decision latency are worsening'
+];
+
+const SEED_P=[
+  {n:'Atlas Bank core migration',v:48,rep:'G',s:[52,60,58,45,70],ph:'Deliver',lead:21,sponsor:'Elena Vance (VP Core Banking)',leadArch:'Marcus Reid'},
+  {n:'Helix Health data platform',v:32,rep:'A',s:[66,70,72,64,75],ph:'Deliver',lead:9,sponsor:'Dr. Priya Nair (Chief Data Officer)',leadArch:'Devon Brooks'},
+  {n:'Meridian Telco AI contact centre',v:27,rep:'G',s:[84,80,76,82,88],ph:'Mobilize',lead:0,sponsor:'Tariq Al-Mansoor (SVP CX)',leadArch:'Hannah Lind'},
+  {n:'Orion Retail SAP on cloud',v:41,rep:'A',s:[40,48,55,50,52],ph:'Recover',lead:28,sponsor:'Claire Dubois (CIO)',leadArch:'Kenji Sato'},
+  {n:'Vega Energy landing zone',v:19,rep:'G',s:[80,72,80,72,66],ph:'Deliver',lead:0,sponsor:'Henrik Solberg (Head of Cloud)',leadArch:'Nadia Okafor'},
+  {n:'Nimbus Gov citizen portal',v:36,rep:'A',s:[66,62,66,56,64],ph:'Deliver',lead:6,sponsor:'Samira Patel (Digital Director)',leadArch:'Owen Gallagher'}
+];
+
+const ST=[
+  {n:'Deal review',d:'Reads the SOW, pricing and risk register and flags commercial and delivery risks before signature.',b:5,m:[1,1.5,1.9,2.1]},
+  {n:'Mobilization',d:'Drafts the governance pack, RAID log, plan and staffing asks, then checks them against the gate.',b:30,m:[1,1.6,2.1,2.5]},
+  {n:'Delivery oversight',d:'Builds weekly status from telemetry, flags status that disagrees with the data, and drafts steering notes.',b:24,m:[1,2,3.2,4]},
+  {n:'Recovery',d:'Diagnoses root cause, ranks evidence, and replays options before a plan goes to approval.',b:15,m:[1,1.7,2.4,2.8]},
+  {n:'Lessons learned',d:'Mines closed programs for patterns and feeds them back into deal review and mobilization.',b:6,m:[1,1.8,2.6,3]}
+];
+
+const LV=['L0 Off','L1 Recommends','L2 Acts with approval','L3 Acts within policy'];
+const CAL=[
+  ['Atlas',4,6],['Helix',3,3],['Orion',9,12],['Vega',1,1],
+  ['Nimbus',5,4],['Meridian',0,0],['Helix, week 8',6,6],['Orion, week 4',8,8]
+];
+
+const defaultState=()=>({
+  view:'ai',kill:false,tab:'p',sel:0,tier:'std',filter:'all',search:'',
+  lvl:[1,2,2,1,2],
+  led:[
+    {p:'Orion Retail SAP on cloud',a:'Re-baseline plan, add 2 architects',e:EV[3],st:'Approved by Director',at:'Prior cycle'},
+    {p:'Helix Health data platform',a:'Fortnightly risk review',e:EV[1],st:'Approved by Director',at:'Prior cycle'}
+  ]
+});
+
+let S=defaultState();
+const P=SEED_P;
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw)return;
+    const parsed=JSON.parse(raw);
+    if(parsed && typeof parsed==='object'){
+      S={...defaultState(),...parsed};
+      if(!Array.isArray(S.lvl)||S.lvl.length!==5)S.lvl=defaultState().lvl;
+      if(!Array.isArray(S.led))S.led=defaultState().led;
+    }
+  }catch(_){}
+}
+function saveState(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(S));}catch(_){}
+}
+function resetState(){
+  S=defaultState();
+  $('ar').value=0;$('de').value=0;$('ca').value=0;$('q').value='';
+  try{localStorage.removeItem(STORAGE_KEY);}catch(_){}
+  R();toast('Control tower reset to initial reference state');
+}
+
+const tel=s=>s.reduce((a,x,i)=>a+x*W[i],0);
+const rg=t=>t>=75?'G':t>=55?'A':'R';
+const NM={G:'Green',A:'Amber',R:'Red'};
+const OR={G:0,A:1,R:2};
+const ai=()=>S.view==='ai'&&!S.kill;
+const pill=r=>`<span class="pill ${r}">${NM[r]}</span>`;
+const slip=s=>{const a=Math.round((100-s[0])/100*16);return[a,Math.round(a*1.7)+2]};
+const ex=(v,s)=>v*(100-tel(s))/100*.35;
+const why=s=>{
+  const raw=s.map((x,i)=>({i,c:W[i]*(100-x)}));
+  const sum=raw.reduce((a,z)=>a+z.c,0)||1;
+  return raw.sort((a,b)=>b.c-a.c).map(o=>({...o,sh:o.c/sum}));
+};
+const gapv=(p,d)=>`<span class="gap" title="Reported ${NM[p.rep]} → Telemetry ${NM[d]}"><i class="dot ${p.rep}"></i><i class="ln ${OR[d]>OR[p.rep]?'x':''}"></i><i class="dot ${d}"></i></span>`;
+
+let toastTimer=null;
+function toast(msg){
+  const el=$('toast');el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+}
+
+function setView(v){S.view=v;saveState();R();toast(v==='ai'?'AI-assured telemetry enabled':'Baseline reported view active');}
+function toggleKill(){S.kill=!S.kill;saveState();R();toast(S.kill?'Human-only mode engaged — AI actions bypassed':'Human-only mode disengaged');}
+function setFilter(f){S.filter=f;saveState();rP();}
+function go(i){S.sel=i;S.tab='r';saveState();R();}
+
+function preset(kind){
+  if(kind==='stabilize'){$('ar').value=2;$('de').value=10;$('ca').value=1;}
+  else if(kind==='lean'){$('ar').value=0;$('de').value=0;$('ca').value=1;}
+  else{$('ar').value=0;$('de').value=0;$('ca').value=0;}
+  rR();
+}
+
+function openDrawer(idx){
+  const p=P[idx],t=tel(p.s),d=rg(t),gap=OR[d]>OR[p.rep],[x,y]=slip(p.s),cs=why(p.s);
+  $('drawerTitle').textContent=p.n;
+  $('drawerBody').innerHTML=`
+    <div class="drawer-head">
+      <div>
+        <div class="xs m" style="text-transform:uppercase;letter-spacing:.05em;font-weight:650">Program Assurance Dossier</div>
+        <h2 id="drawerTitle" style="font-size:19px;margin:2px 0 4px">${p.n}</h2>
+        <div class="sm m">Phase: <b>${p.ph}</b> · Contract value: <b class="num">$${p.v}M</b> · Sponsor: ${p.sponsor} · Lead Architect: ${p.leadArch}</div>
+      </div>
+      <button class="ghost" onclick="closeDrawer()" aria-label="Close dossier">✕</button>
+    </div>
+    <div class="k" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">
+      <div class="card"><span class="m sm">Telemetry score</span><b class="num">${Math.round(t)} / 100</b><span class="pill ${d}">${NM[d]}</span></div>
+      <div class="card"><span class="m sm">Forecast slip (P50–P90)</span><b class="num">${x}–${y} wks</b><span class="sm m">${gap?'Understated in report':'Aligned with report'}</span></div>
+      <div class="card"><span class="m sm">Value at risk</span><b class="num">$${ex(p.v,p.s).toFixed(1)}M</b><span class="sm m">Early signal: ${p.lead?p.lead+'d lead':'On gate'}</span></div>
+    </div>
+    <div class="card" style="box-shadow:none;background:var(--c2);margin-bottom:14px">
+      <h3>Dimension telemetry breakdown</h3>
+      ${SN.map((name,i)=>{
+        const val=p.s[i],wt=Math.round(W[i]*100);
+        return `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between" class="sm"><span><b>${name}</b> <span class="m">(${wt}% weight)</span></span><b class="num">${val}/100</b></div><div class="bar ${val<55?'crit':''}"><i style="width:${val}%"></i></div></div>`;
+      }).join('')}
+    </div>
+    <div class="card" style="box-shadow:none;background:var(--c2);margin-bottom:14px">
+      <h3>Primary risk drivers</h3>
+      <ul class="brief">${cs.slice(0,2).map(o=>`<li><b>${SN[o.i]} (${Math.round(o.sh*100)}% of gap):</b> ${EV[o.i]}</li>`).join('')}</ul>
+    </div>
+    <div class="row" style="justify-content:flex-end">
+      <button onclick="closeDrawer()">Close</button>
+      <button class="primary" onclick="closeDrawer();go(${idx})">Open in Recovery Room →</button>
+    </div>`;
+  $('drawerBg').classList.add('open');
+}
+function closeDrawer(){$('drawerBg').classList.remove('open');}
+
+function filteredPrograms(){
+  const term=S.search.trim().toLowerCase();
+  return P.map((p,i)=>({p,i,t:tel(p.s),d:rg(tel(p.s))})).filter(({p,t,d})=>{
+    const gap=OR[d]>OR[p.rep];
+    if(S.filter==='gap'&&!gap)return false;
+    if(S.filter==='crit'&&d!=='R'&&!gap)return false;
+    if(!term)return true;
+    return p.n.toLowerCase().includes(term)||p.ph.toLowerCase().includes(term)||p.sponsor.toLowerCase().includes(term);
+  });
+}
+
+function rP(){
+  const a=ai(),items=filteredPrograms();
+  const rows=items.map(({p,i,t,d})=>{
+    const w=OR[d]>OR[p.rep],[x,y]=slip(p.s);
+    const dimChips=SN.map((sn,idx)=>`<span class="dim-chip num">${sn.slice(0,3)} ${p.s[idx]}</span>`).join('');
+    return`<tr class="${i===S.sel?'active-row':''}">
+      <td>
+        <button class="ghost" style="padding:0;text-align:left;font-weight:650;font-size:14.5px;color:var(--t)" onclick="openDrawer(${i})">${p.n}</button>
+        <div class="m sm">${p.ph} · <span class="num">$${p.v}M</span> · ${p.leadArch}</div>
+        <div class="dims">${dimChips}</div>
+      </td>
+      <td>${a?gapv(p,d):pill(p.rep)}</td>
+      <td class="num">${a?`${pill(d)} <b>${Math.round(t)}</b>`:'<span class="m">Hidden</span>'}</td>
+      <td>${a?(w?'<span class="pill R">Status understates risk</span>':'<span class="pill G">Consistent</span>'):'<span class="m">Not checked</span>'}</td>
+      <td class="num">${a?`${x}–${y} wks`:'<span class="m">On plan (reported)</span>'}</td>
+      <td class="num">${a?`<b>$${ex(p.v,p.s).toFixed(1)}M</b>`:'-'}</td>
+      <td><div class="row" style="gap:5px"><button class="sm" onclick="openDrawer(${i})">Dossier</button><button class="sm primary" onclick="go(${i})">Recover</button></div></td>
+    </tr>`;
+  }).join('') || `<tr><td colspan="7" class="m" style="padding:20px;text-align:center">No programs match the current filter.</td></tr>`;
+
+  const U=P.filter(p=>OR[rg(tel(p.s))]>OR[p.rep]);
+  const tot=P.reduce((q,p)=>q+p.v,0);
+  const exp=P.reduce((q,p)=>q+ex(p.v,p.s),0);
+  const ar=P.filter(p=>rg(tel(p.s))!=='G').length;
+  const rr=P.filter(p=>p.rep!=='G').length;
+  const ld=Math.round(U.reduce((q,p)=>q+p.lead,0)/Math.max(1,U.length));
+
+  const br=a
+    ? U.sort((x,y)=>ex(y.v,y.s)-ex(x.v,x.s)).slice(0,2).map(p=>{
+        const t=tel(p.s),c=why(p.s)[0];
+        return`<li><b>${p.n}</b> is reported <b>${NM[p.rep]}</b> but telemetry signals <b>${NM[rg(t)]} (${Math.round(t)})</b>. Primary driver: <b>${SN[c.i].toLowerCase()}</b> (${Math.round(c.sh*100)}% of gap). <a href="#" onclick="go(${P.indexOf(p)});return false">Launch recovery replay →</a></li>`;
+      }).join('')+`<li><b>Meridian Telco AI contact centre</b> clears mobilization gate at telemetry <b class="num">${Math.round(tel(P[2].s))}</b> (${NM[rg(tel(P[2].s))]}). Ready for delivery handoff.</li>`
+    : `<li class="m">Switch to <b>AI-assured</b> view (and ensure Human-only mode is off) to surface truth-gap alerts and prioritized executive decisions.</li>`;
+
+  $('p').innerHTML=`
+    <div class="k">
+      <div class="card hi"><span class="m sm">Portfolio value</span><b class="num">$${tot}M</b><span class="sm m">6 active enterprise engagements</span></div>
+      <div class="card ${rr>2?'warn':''}"><span class="m sm">Amber / Red (reported)</span><b class="num">${rr} of 6</b><span class="sm m">Self-reported status</span></div>
+      <div class="card ${a&&ar>2?'crit':''}"><span class="m sm">Amber / Red (telemetry)</span><b class="num">${a?ar+' of 6':'—'}</b><span class="sm m">${a?U.length+' truth gaps detected':'AI telemetry inactive'}</span></div>
+      <div class="card ${a?'crit':''}"><span class="m sm">Value at risk (modeled)</span><b class="num">${a?'$'+exp.toFixed(1)+'M':'—'}</b><span class="sm m">Weighted exposure factor</span></div>
+      <div class="card ${a?'hi':''}"><span class="m sm">Mean earlier detection</span><b class="num">${a?ld+' days':'—'}</b><span class="sm m">Ahead of status lag</span></div>
+    </div>
+    <div class="card">
+      <h2>Executive decision brief <span class="pill T">Weekly Assurance</span></h2>
+      <ul class="brief">${br}</ul>
+    </div>
+    <div class="card">
+      <h2>Portfolio truth matrix: reported status vs. telemetry <span class="xs m">${items.length} shown</span></h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Program &amp; telemetry</th><th>Reported → True</th><th>Score</th><th>Truth check</th><th>Slip (P50–P90)</th><th>At risk</th><th>Actions</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <p class="m sm" style="margin:10px 0 0">Composite telemetry = Schedule 30% + Budget 20% + Quality 20% + Staffing 15% + Sponsor 15%. Thresholds: Green ≥ 75, Amber 55–74, Red &lt; 55.</p>
+    </div>`;
+}
+
+function rS(){
+  $('rs').innerHTML='<div class="row" style="margin-bottom:12px">'+P.map((p,i)=>{
+    const t=Math.round(tel(p.s)),d=rg(t);
+    return`<button ${S.sel===i?'class="on"':''} onclick="S.sel=${i};saveState();rS();rR()">${p.n} <span class="pill ${d}" style="padding:1px 6px;font-size:10.5px">${t}</span></button>`;
+  }).join('')+'</div>';
+}
+
+function rR(){
+  const p=P[S.sel],a=ai();
+  if(!a){
+    $('rr').innerHTML='<div class="card"><h2>Rapid assessment paused</h2><p class="t2">AI diagnosis and intervention replay are disabled in Baseline or Human-only mode (manual root-cause assessment typically takes ~3 weeks). Enable <b>AI-assured</b> to model interventions and submit recovery plans.</p></div>';
+    $('rc').classList.add('hide');
+    return;
+  }
+  $('rc').classList.remove('hide');
+  const A=+$('ar').value,D=+$('de').value,C=+$('ca').value;
+  $('arv').textContent=A;$('dev').textContent=D+'%';$('cav').textContent=C?'Weekly':'Off';
+
+  const s=p.s;
+  const n=[
+    Math.min(100,s[0]+.9*D+6*C+3*A),
+    Math.min(100,s[1]+.4*D),
+    Math.min(100,s[2]+2*A),
+    Math.min(100,s[3]+7*A),
+    Math.min(100,s[4]+8*C)
+  ];
+  const t0=tel(s),t1=tel(n),e0=ex(p.v,s),e1=ex(p.v,n);
+  const cost=.35*A+.1*p.v*D/100+.05*C;
+  const net=e0-e1-cost;
+  const a0=slip(s),a1=slip(n),cs=why(s);
+  const act=`${A} architects, ${D}% scope deferred, ${C?'weekly':'no'} exec cadence`;
+
+  $('rr').innerHTML=`
+    <div class="g2">
+      <div class="card">
+        <h2>AI root-cause attribution <span class="pill N">${p.n}</span></h2>
+        ${cs.map((o,idx)=>`
+          <div style="margin-bottom:10px">
+            <div style="display:flex;justify-content:space-between;align-items:baseline">
+              <span><b>#${idx+1} ${SN[o.i]}</b></span>
+              <span class="m sm num"><b>${Math.round(o.sh*100)}%</b> of gap · score ${s[o.i]}</span>
+            </div>
+            <div class="bar ${idx===0?'crit':''}"><i style="width:${Math.round(o.sh*100)}%"></i></div>
+            <div class="m sm">${EV[o.i]}</div>
+          </div>`).join('')}
+      </div>
+      <div class="card">
+        <h2>Intervention replay &amp; ROI</h2>
+        <div class="tw" style="margin-bottom:10px">
+          <table>
+            <thead><tr><th>Metric</th><th>Current</th><th>Projected</th><th>Delta</th></tr></thead>
+            <tbody>
+              <tr><td>Telemetry index</td><td class="num">${Math.round(t0)}</td><td class="num"><b>${Math.round(t1)}</b></td><td class="num">${Math.round(t1-t0)>=0?'+'+Math.round(t1-t0):Math.round(t1-t0)}</td></tr>
+              <tr><td>Health band</td><td>${pill(rg(t0))}</td><td>${pill(rg(t1))}</td><td class="sm m">${rg(t1)!==rg(t0)?NM[rg(t0)]+' → '+NM[rg(t1)]:'Unchanged'}</td></tr>
+              <tr><td>Slip (P50–P90)</td><td class="num">${a0[0]}–${a0[1]} wks</td><td class="num"><b>${a1[0]}–${a1[1]} wks</b></td><td class="num">${a1[0]-a0[0]} wks</td></tr>
+              <tr><td>Value at risk</td><td class="num">$${e0.toFixed(1)}M</td><td class="num"><b>$${e1.toFixed(1)}M</b></td><td class="num">-$${Math.max(0,e0-e1).toFixed(1)}M</td></tr>
+              <tr><td>Intervention cost</td><td class="m">—</td><td class="num">$${cost.toFixed(2)}M</td><td class="sm m">Modeled</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="big num" style="color:var(--${net>0?'g':'r'})">${net>0?'Net value +$'+net.toFixed(1)+'M':'Negative net value ($'+net.toFixed(1)+'M)'}</p>
+        <div class="row">
+          <button class="primary" onclick="sub('${act}')">Submit recovery plan</button>
+          <button class="ghost sm" onclick="openDrawer(${S.sel})">Inspect full dossier</button>
+        </div>
+        <p class="m sm" style="margin:8px 0 0">Recovery stage policy: <b>${LV[S.lvl[3]]}</b>. ${S.lvl[3]>=3?'Recorded as auto-approved within L3 policy threshold.':'Routed to Governance Ledger for director sign-off.'}</p>
+      </div>
+    </div>`;
+}
+
+function sub(a){
+  const p=P[S.sel],c=why(p.s)[0];
+  const auto=S.lvl[3]>=3;
+  S.led.unshift({
+    p:p.n,a:'Recovery plan: '+a,e:EV[c.i],
+    st:auto?'Auto-approved (L3)':'Pending approval',
+    at:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
+  });
+  S.tab='g';saveState();R();
+  toast(auto?'Recovery plan logged as Auto-approved (L3)':'Recovery plan submitted to Governance Ledger');
+}
+
+function mult(i){return S.kill?1:ST[i].m[S.lvl[i]]}
+function setAllAutonomy(level){
+  S.lvl=[level,level,level,level,level];
+  saveState();rL();toast('All lifecycle stages set to '+LV[level]);
+}
+
+function rL(){
+  const base=ST.reduce((q,s)=>q+s.b,0);
+  const now=ST.reduce((q,s,i)=>q+s.b/mult(i),0);
+  const x=base/now;
+  $('l').innerHTML=`
+    <div class="k">
+      <div class="card"><span class="m sm">Baseline effort / program</span><b class="num">${base} days</b><span class="sm m">Unassisted 5-stage effort</span></div>
+      <div class="card hi"><span class="m sm">Effective effort with AI</span><b class="num">${now.toFixed(1)} days</b><span class="sm m">${S.kill?'Human-only override active':'Weighted by stage autonomy'}</span></div>
+      <div class="card ${x>=2?'hi':'warn'}"><span class="m sm">Throughput multiplier</span><b class="num">${x.toFixed(2)}×</b><span class="pill ${x>=2?'G':'A'}">${x>=2?'Meets ≥ 2.0× target':'Below 2.0× target'}</span></div>
+    </div>
+    <div class="card" style="padding:12px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <span class="sm"><b>Batch autonomy policy</b> <span class="m">Apply a consistent guardrail posture across all 5 stages</span></span>
+        <div class="row">
+          ${LV.map((l,j)=>`<button class="sm" onclick="setAllAutonomy(${j})">Set all: ${l}</button>`).join('')}
+        </div>
+      </div>
+    </div>
+    ${ST.map((s,i)=>{
+      const eff=(s.b/mult(i)).toFixed(1),sp=mult(i).toFixed(1);
+      return`<div class="card">
+        <h2><span>${i+1}. ${s.n}</span><span class="pill ${S.kill?'A':'N'} num">${eff}d (${sp}×)</span></h2>
+        <p class="t2" style="margin:0 0 10px">${s.d}</p>
+        <div class="row">${LV.map((l,j)=>`<button aria-pressed="${S.lvl[i]===j}" onclick="S.lvl[${i}]=${j};saveState();rL()">${l}</button>`).join('')}</div>
+        <p class="m sm" style="margin:10px 0 0">${S.kill?'Human-only mode is active — AI execution bypassed across stages.':`Baseline ${s.b}d → <b>${eff}d</b> (${sp}× speedup). ${S.lvl[i]>=2?'Elevated autonomy requires verified evaluation telemetry and audit sign-off.':'Advisory / human-gated execution.'}`}</p>
+      </div>`;
+    }).join('')}`;
+}
+
+const PK={
+  std:['Weekly delivery review','Fortnightly risk and issue review','Monthly steering committee','Change control as needed','Gates: deal review, mobilization exit, mid-point health check, close-out'],
+  str:['Weekly exec sync with the customer sponsor','Fortnightly joint steering committee','Daily recovery stand-up while red','Independent assurance review at 30, 60 and 90 days','Gates plus a pre-signature deal desk review']
+};
+
+function decideLedger(i,decision){
+  S.led[i].st=decision;
+  saveState();rG();
+  toast('Ledger entry updated: '+decision);
+}
+
+function rG(){
+  const hit=CAL.filter(c=>Math.abs(c[1]-c[2])<=1).length;
+  const acc=Math.round((hit/CAL.length)*100);
+  $('g').innerHTML=`
+    <div class="g2">
+      <div class="card">
+        <h2>Governance pack &amp; cadence</h2>
+        <div class="row" style="margin-bottom:10px">
+          <button aria-pressed="${S.tier==='std'}" onclick="S.tier='std';saveState();rG()">Standard tier</button>
+          <button aria-pressed="${S.tier==='str'}" onclick="S.tier='str';saveState();rG()">Strategic tier (≥ $25M)</button>
+        </div>
+        <ul class="brief">${PK[S.tier].map(x=>`<li>${x}</li>`).join('')}</ul>
+        <p class="m sm" style="margin:10px 0 0">Drafted by the Mobilization Agent; baselined by Delivery Leadership prior to kickoff.</p>
+      </div>
+      <div class="card">
+        <h2>Responsible AI &amp; sovereignty controls</h2>
+        <ul class="brief">
+          <li><b>Stage-scoped autonomy (L0–L3):</b> Explicit permissions per lifecycle phase.</li>
+          <li><b>Immutable evidence trail:</b> Every recommendation links signal drivers and approver role.</li>
+          <li><b>Instant human override:</b> Global kill-switch bypasses automated synthesis immediately.</li>
+          <li><b>Engagement boundary:</b> Telemetry and prompts remain isolated to tenant scope.</li>
+          <li><b>Calibrated forecasting:</b> Slip predictions are backtested against actuals below.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Approval &amp; decision ledger <span class="pill N num">${S.led.length} records</span></h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Program</th><th>Proposed action</th><th>Evidence driver</th><th>Logged</th><th>Status / decision</th></tr></thead>
+          <tbody>${S.led.map((e,i)=>`
+            <tr>
+              <td><b>${e.p}</b></td>
+              <td>${e.a}</td>
+              <td class="m sm">${e.e}</td>
+              <td class="m sm num">${e.at||'—'}</td>
+              <td>${/Pending/.test(e.st)
+                ?`<div class="row" style="gap:5px"><button class="sm primary" onclick="decideLedger(${i},'Approved by Director')">Approve</button><button class="sm" onclick="decideLedger(${i},'Overridden by Director')">Override</button></div>`
+                :`<span class="pill ${/Overridden/.test(e.st)?'A':/Auto/.test(e.st)?'T':'G'}">${e.st}</span>`}</td>
+            </tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Forecast calibration <span class="pill G num">${hit}/${CAL.length} within ±1 wk (${acc}%)</span></h2>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Program / checkpoint</th><th>Predicted slip</th><th>Actual slip</th><th>Variance</th><th>Result</th></tr></thead>
+          <tbody>${CAL.map(c=>{
+            const ok=Math.abs(c[1]-c[2])<=1,diff=c[2]-c[1];
+            return`<tr>
+              <td><b>${c[0]}</b></td>
+              <td class="num">${c[1]} wks</td>
+              <td class="num">${c[2]} wks</td>
+              <td class="num m">${diff===0?'0 wks':(diff>0?'+'+diff+' wks':diff+' wks')}</td>
+              <td>${ok?'<span class="pill G">Hit (±1w)</span>':'<span class="pill R">Miss</span>'}</td>
+            </tr>`;
+          }).join('')}</tbody>
+        </table>
+      </div>
+      <p class="m sm" style="margin:10px 0 0">Historical calibration benchmark. Replace with live post-mortem slip actuals and surface misses transparently.</p>
+    </div>`;
+}
+
+const TB=[['p','Portfolio'],['r','Recovery room'],['l','AI across the lifecycle'],['g','Governance and ledger']];
+function setTab(t){S.tab=t;saveState();R();}
+
+function R(){
+  $('va').setAttribute('aria-pressed',S.view==='ai');
+  $('vb').setAttribute('aria-pressed',S.view==='b');
+  $('kl').setAttribute('aria-pressed',S.kill);
+  $('fAll').setAttribute('aria-pressed',S.filter==='all');
+  $('fGap').setAttribute('aria-pressed',S.filter==='gap');
+  $('fCrit').setAttribute('aria-pressed',S.filter==='crit');
+
+  const badge=$('modeBadge');
+  if(S.kill){badge.className='tag-pill kill';badge.textContent='Human-Only Override';}
+  else if(S.view==='ai'){badge.className='tag-pill live';badge.textContent='AI-Assured Active';}
+  else{badge.className='tag-pill';badge.textContent='Baseline Reported View';}
+
+  $('tb').innerHTML=TB.map(t=>`<button aria-pressed="${S.tab===t[0]}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join('');
+  TB.forEach(t=>$(t[0]).classList.toggle('hide',S.tab!==t[0]));
+  $('portfolioControls').classList.toggle('hide',S.tab!=='p');
+  ({p:rP,r:()=>{rS();rR()},l:rL,g:rG})[S.tab]();
+}
+
+$('q').oninput=e=>{S.search=e.target.value;saveState();rP();};
+['ar','de','ca'].forEach(i=>$(i).oninput=rR);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('drawerBg').classList.contains('open'))closeDrawer();
+  if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
+  if(e.key==='1')setTab('p');
+  else if(e.key==='2')setTab('r');
+  else if(e.key==='3')setTab('l');
+  else if(e.key==='4')setTab('g');
+});
+
+loadState();
+R();
+</script>
+</body>
+</html>
