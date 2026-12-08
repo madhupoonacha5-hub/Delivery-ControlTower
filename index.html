@@ -3,57 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Delivery Assurance Control Tower · Executive Command Suite</title>
+<title>Delivery Assurance Control Tower · Microsoft Fluent Executive Command Suite</title>
 <style>
 :root{
-  --bg:#f2f4f8;--bg2:#e8ecf3;--c:#ffffff;--c2:#f8fafc;
-  --t:#0b1220;--t2:#334155;--m:#64748b;--l:#dce2ec;--l2:#cbd5e1;
-  --ac:#0f766e;--ac-h:#0d655e;--acs:#ccfbf1;--ac-glow:rgba(15,118,110,.14);
-  --g:#15803d;--gs:#dcfce7;--a:#b45309;--as:#fef3c7;--r:#b91c1c;--rs:#fee2e2;
-  --n:#1d4ed8;--ns:#dbeafe;
-  --sh:0 1px 2px rgba(11,18,32,.04),0 6px 18px rgba(11,18,32,.04);
-  --sh-lg:0 14px 34px rgba(11,18,32,.10);
-  --rad:14px;--rad-sm:9px;
+  /* Microsoft Fluent 2 Design System Palette (Light Mode) */
+  --bg:#f5f5f5;--bg2:#ebebeb;--c:#ffffff;--c2:#fafafa;
+  --t:#242424;--t2:#424242;--m:#616161;--l:#e0e0e0;--l2:#d1d1d1;
+  /* Microsoft Core Brand Blue (#0078D4 / #115EA3 / #0F6CBD) */
+  --ac:#0f6cbd;--ac-h:#115ea3;--acs:#ebf3fc;--ac-glow:rgba(15,108,189,.14);
+  /* Microsoft Semantic Status Tokens (Fluent) */
+  --g:#107c10;--gs:#dff6dd;
+  --a:#c50f1f;--as:#fff4ce;--a-txt:#8a5100;
+  --r:#c50f1f;--rs:#fde7e9;
+  --n:#0078d4;--ns:#e5f1fb;
+  --sh:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.05);
+  --sh-lg:0 14px 36px rgba(0,0,0,.16);
+  --rad:10px;--rad-sm:6px;
 }
 @media(prefers-color-scheme:dark){
 :root{
-  --bg:#080d16;--bg2:#0f1726;--c:#111a2b;--c2:#162238;
-  --t:#f1f5f9;--t2:#cbd5e1;--m:#8b9bb4;--l:#22304a;--l2:#2f4163;
-  --ac:#2dd4bf;--ac-h:#5eead4;--acs:rgba(45,212,191,.13);--ac-glow:rgba(45,212,191,.18);
-  --g:#4ade80;--gs:rgba(74,222,128,.13);--a:#fbbf24;--as:rgba(251,191,36,.14);--r:#f87171;--rs:rgba(248,113,113,.15);
-  --n:#60a5fa;--ns:rgba(96,165,250,.15);
-  --sh:0 1px 2px rgba(0,0,0,.35),0 10px 24px rgba(0,0,0,.35);
-  --sh-lg:0 18px 40px rgba(0,0,0,.55);
+  /* Microsoft Fluent 2 Design System Palette (Dark Mode) */
+  --bg:#141414;--bg2:#1f1f1f;--c:#242424;--c2:#292929;
+  --t:#ffffff;--t2:#d6d6d6;--m:#adadad;--l:#383838;--l2:#4d4d4d;
+  --ac:#479ef5;--ac-h:#62abf5;--acs:rgba(71,158,245,.16);--ac-glow:rgba(71,158,245,.20);
+  --g:#54b054;--gs:rgba(84,176,84,.16);
+  --a:#faa06b;--as:rgba(250,160,107,.16);--a-txt:#fce100;
+  --r:#f37079;--rs:rgba(243,112,121,.16);
+  --n:#479ef5;--ns:rgba(71,158,245,.16);
+  --sh:0 2px 6px rgba(0,0,0,.4),0 10px 26px rgba(0,0,0,.45);
+  --sh-lg:0 18px 42px rgba(0,0,0,.65);
 }
 }
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%}
 body{
-  background:radial-gradient(1100px 420px at 8% -4%,var(--ac-glow),transparent 60%),
-             radial-gradient(900px 380px at 95% 0%,rgba(59,130,246,.07),transparent 55%),
+  background:radial-gradient(1050px 380px at 6% -4%,var(--ac-glow),transparent 58%),
+             radial-gradient(850px 340px at 96% 0%,rgba(0,120,212,.07),transparent 52%),
              var(--bg);
   color:var(--t);
-  font:400 14.5px/1.52 "Inter","Segoe UI Variable","Segoe UI",system-ui,-apple-system,sans-serif;
+  font:400 14.5px/1.52 "Segoe UI Variable","Segoe UI","Inter",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
-.w{max-width:1280px;margin:0 auto;padding:20px 22px 44px}
-h1{font-size:23px;font-weight:700;letter-spacing:-.025em;margin:0;line-height:1.2}
-h2{font-size:15.5px;font-weight:650;letter-spacing:-.015em;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.w{max-width:1320px;margin:0 auto;padding:18px 22px 44px}
+h1{font-size:22px;font-weight:650;letter-spacing:-.02em;margin:0;line-height:1.2}
+h2{font-size:15.5px;font-weight:650;letter-spacing:-.01em;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 h3{font-size:13.5px;font-weight:650;margin:0 0 4px}
-.m{color:var(--m)}.t2{color:var(--t2)}a{color:var(--ac);text-decoration:none;font-weight:550}a:hover{text-decoration:underline}
+.m{color:var(--m)}.t2{color:var(--t2)}a{color:var(--ac);text-decoration:none;font-weight:600}a:hover{text-decoration:underline}
 .sm{font-size:12.5px}.xs{font-size:11.5px}.num{font-variant-numeric:tabular-nums}
 
 /* Top Command Bar */
 .top{
   display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
-  padding:16px 20px;border-radius:var(--rad);
-  background:var(--c);border:1px solid var(--l);box-shadow:var(--sh);margin-bottom:14px;
+  padding:15px 20px;border-radius:var(--rad);
+  background:var(--c);border:1px solid var(--l);box-shadow:var(--sh);margin-bottom:12px;
 }
 .brand-row{display:flex;align-items:center;gap:12px}
 .brand-mark{
-  width:38px;height:38px;border-radius:11px;flex:none;
+  width:38px;height:38px;border-radius:8px;flex:none;
   display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--ac),#0284c7);color:#fff;box-shadow:0 4px 12px var(--ac-glow);
+  background:var(--c2);border:1px solid var(--l);box-shadow:0 2px 6px rgba(0,0,0,.05);
 }
 .subline{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:3px}
 .tag-pill{
@@ -65,31 +73,88 @@ h3{font-size:13.5px;font-weight:650;margin:0 0 4px}
 
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 button,select,input[type=search],input[type=text]{
-  font:inherit;color:var(--t);background:var(--c2);border:1px solid var(--l);
-  border-radius:var(--rad-sm);padding:7px 12px;transition:all .14s ease;
+  font:inherit;color:var(--t);background:var(--c2);border:1px solid var(--l2);
+  border-radius:var(--rad-sm);padding:6px 12px;transition:all .14s ease;
 }
-button{background:var(--c);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:500}
+button{background:var(--c);cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-weight:600}
 button:hover:not(:disabled){border-color:var(--ac);background:var(--c2)}
 button:active:not(:disabled){transform:translateY(1px)}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 button[aria-pressed=true],button.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
-@media(prefers-color-scheme:dark){button[aria-pressed=true],button.on{color:#061318}}
+@media(prefers-color-scheme:dark){button[aria-pressed=true],button.on{color:#0a1929}}
 button.kill[aria-pressed=true]{background:var(--r);border-color:var(--r);color:#fff}
 button.ghost{background:transparent;border-color:transparent;color:var(--m)}
 button.ghost:hover{background:var(--c2);color:var(--t)}
 button.primary{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
-@media(prefers-color-scheme:dark){button.primary{color:#061318}}
+@media(prefers-color-scheme:dark){button.primary{color:#0a1929}}
 button.primary:hover:not(:disabled){background:var(--ac-h);border-color:var(--ac-h)}
 
-/* Navigation & Filter Strip */
-.navstrip{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
-  margin-bottom:16px;padding:6px 8px;border-radius:12px;background:var(--c);border:1px solid var(--l);
+/* Autonomous Executive Emulator Bar */
+.emu-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:11px 16px;border-radius:var(--rad);margin-bottom:12px;
+  background:linear-gradient(90deg,var(--acs),var(--c));
+  border:1px solid var(--ac);box-shadow:var(--sh);
 }
-.tabs{display:flex;gap:4px;flex-wrap:wrap}
-.tabs button{border-color:transparent;background:transparent;padding:7px 13px;border-radius:8px}
-.tabs button[aria-pressed=true]{box-shadow:0 2px 8px var(--ac-glow)}
+.emu-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.emu-pulse{
+  width:9px;height:9px;border-radius:50%;background:var(--ac);flex:none;
+}
+.emu-pulse.running{
+  box-shadow:0 0 0 0 rgba(15,108,189,.65);
+  animation:pulseRing 1.4s infinite;
+}
+@keyframes pulseRing{
+  0%{box-shadow:0 0 0 0 rgba(15,108,189,.65)}
+  70%{box-shadow:0 0 0 8px rgba(15,108,189,0)}
+  100%{box-shadow:0 0 0 0 rgba(15,108,189,0)}
+}
+.emu-progress{
+  height:4px;width:100%;background:var(--bg2);border-radius:999px;overflow:hidden;margin-top:4px;
+}
+.emu-progress i{
+  display:block;height:100%;background:var(--ac);transition:width .35s ease;
+}
+
+/* Lifecycle Navigation Strip */
+.navstrip{
+  display:flex;flex-direction:column;gap:10px;
+  margin-bottom:14px;padding:12px 14px;border-radius:var(--rad);background:var(--c);border:1px solid var(--l);box-shadow:var(--sh);
+}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%}
+@media(max-width:960px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tabs{grid-template-columns:1fr}}
+.tab-btn{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:3px;
+  text-align:left;padding:10px 12px;border-radius:8px;
+  background:var(--c2);border:1px solid var(--l);color:var(--t);position:relative;
+}
+.tab-btn:hover{border-color:var(--ac);background:var(--c)}
+.tab-btn[aria-pressed=true]{
+  background:var(--acs);border-color:var(--ac);color:var(--t);
+  box-shadow:0 2px 10px var(--ac-glow);
+}
+.tab-btn[aria-pressed=true]::after{
+  content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--ac);
+}
+.tab-top{display:flex;align-items:center;justify-content:space-between;width:100%;gap:6px}
+.tab-gate{
+  font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  padding:1px 7px;border-radius:999px;background:var(--c);color:var(--ac);border:1px solid var(--l);
+}
+.tab-btn[aria-pressed=true] .tab-gate{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media(prefers-color-scheme:dark){.tab-btn[aria-pressed=true] .tab-gate{color:#0a1929}}
+.tab-kbd{font-size:11px;font-weight:650;color:var(--m);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.tab-title{font-size:13.5px;font-weight:700;line-height:1.25;margin-top:2px}
+.tab-sub{font-size:11.5px;color:var(--m);line-height:1.35;font-weight:400}
+.tab-btn[aria-pressed=true] .tab-sub{color:var(--t2)}
+
+.subbar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding-top:10px;border-top:1px solid var(--l);
+}
+.stage-banner{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px}
 
 /* Cards & Grids */
 .card{
@@ -100,43 +165,57 @@ button.primary:hover:not(:disabled){background:var(--ac-h);border-color:var(--ac
 .k .card{margin:0;position:relative;overflow:hidden}
 .k .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--l2)}
 .k .card.hi::before{background:var(--ac)}
-.k .card.warn::before{background:var(--a)}
+.k .card.warn::before{background:#ffb900}
 .k .card.crit::before{background:var(--r)}
-.k b{display:block;font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin:4px 0 3px}
+.k b{display:block;font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.15;margin:4px 0 3px}
 
 .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
-.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 
 /* Tables */
-.tw{overflow-x:auto;border:1px solid var(--l);border-radius:10px;background:var(--c)}
+.tw{overflow-x:auto;border:1px solid var(--l);border-radius:8px;background:var(--c)}
 table{border-collapse:collapse;width:100%}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--l);vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--c2)}
 tbody tr.active-row{background:var(--acs)}
-th{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--m);font-weight:650;background:var(--c2);white-space:nowrap}
+th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--m);font-weight:650;background:var(--c2);white-space:nowrap}
 
-/* Status Pills & Signal Indicators */
+/* Status Pills & Signal Indicators (Microsoft Fluent Semantic Colors) */
 .pill{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:650;letter-spacing:.01em;white-space:nowrap}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill.G{background:var(--gs);color:var(--g)}
-.pill.A{background:var(--as);color:var(--a)}
+.pill.A{background:var(--as);color:var(--a-txt)}
 .pill.R{background:var(--rs);color:var(--r)}
 .pill.N{background:var(--ns);color:var(--n)}
 .pill.T{background:var(--acs);color:var(--ac)}
 
 .gap{display:inline-flex;align-items:center;gap:0;vertical-align:middle}
 .dot{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 2px var(--c)}
-.dot.G{background:var(--g)}.dot.A{background:var(--a)}.dot.R{background:var(--r)}
-.ln{width:24px;height:2.5px;background:var(--l2)}.ln.x{background:var(--r);height:3px}
+.dot.G{background:#107c10}.dot.A{background:#ffb900}.dot.R{background:#c50f1f}
+.ln{width:24px;height:2.5px;background:var(--l2)}.ln.x{background:#c50f1f;height:3px}
 
 .bar{height:8px;border-radius:999px;background:var(--bg2);overflow:hidden;margin:5px 0 6px}
-.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),#0284c7);transition:width .22s ease}
-.bar.crit i{background:linear-gradient(90deg,var(--a),var(--r))}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),#0078d4);transition:width .24s ease}
+.bar.crit i{background:linear-gradient(90deg,#ffb900,#c50f1f)}
 
 .brief{margin:6px 0 0;padding-left:18px}
 .brief li{margin-bottom:8px;line-height:1.48}
 .brief li:last-child{margin-bottom:0}
+
+/* Sandbox Efficiency & Margin Callout Banner */
+.roi-callout{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  padding:11px 14px;border-radius:8px;margin-bottom:14px;
+  background:var(--acs);border:1px solid var(--ac);color:var(--t);
+}
+.roi-callout.paused{
+  background:var(--as);border-color:#ffb900;
+}
+.roi-metrics{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.roi-chip{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;
+  background:var(--c);border:1px solid var(--l);font-size:12.5px;font-weight:650;
+}
 
 /* Sliders & Replay */
 .sl{display:grid;grid-template-columns:185px 1fr 70px;gap:12px;align-items:center;margin-bottom:10px}
@@ -147,30 +226,45 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
 
 /* Dimension Breakdown Chips */
 .dims{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
-.dim-chip{font-size:11px;padding:1px 7px;border-radius:6px;background:var(--c2);border:1px solid var(--l);color:var(--t2)}
+.dim-chip{font-size:11px;padding:1px 7px;border-radius:4px;background:var(--c2);border:1px solid var(--l);color:var(--t2)}
 
 /* Drawer / Modal Inspector */
 .drawer-bg{
-  position:fixed;inset:0;background:rgba(4,9,18,.52);backdrop-filter:blur(3px);
+  position:fixed;inset:0;background:rgba(0,0,0,.48);backdrop-filter:blur(3px);
   display:none;align-items:flex-start;justify-content:center;padding:42px 16px 24px;z-index:40;
 }
 .drawer-bg.open{display:flex}
 .drawer{
   width:min(720px,100%);max-height:86vh;overflow:auto;
-  background:var(--c);border:1px solid var(--l2);border-radius:16px;box-shadow:var(--sh-lg);padding:20px 22px;
+  background:var(--c);border:1px solid var(--l2);border-radius:12px;box-shadow:var(--sh-lg);padding:20px 22px;
 }
 .drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--l);padding-bottom:12px;margin-bottom:14px}
 
 /* Toast */
 .toast{
   position:fixed;right:20px;bottom:20px;z-index:50;
-  background:var(--t);color:var(--bg);padding:10px 15px;border-radius:10px;
-  font-size:13px;font-weight:550;box-shadow:var(--sh-lg);
+  background:#242424;color:#ffffff;border-left:4px solid #0078d4;padding:10px 15px;border-radius:8px;
+  font-size:13px;font-weight:600;box-shadow:var(--sh-lg);
   transform:translateY(16px);opacity:0;pointer-events:none;transition:all .18s ease;
 }
 .toast.show{transform:translateY(0);opacity:1}
 
-.footnote{margin-top:18px;padding-top:12px;border-top:1px solid var(--l);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+/* Footer & Track Record Attribution */
+.footnote{
+  margin-top:18px;padding:14px 16px;border-radius:var(--rad);
+  background:var(--c);border:1px solid var(--l);
+  display:flex;flex-direction:column;gap:8px;
+}
+.author-note{
+  font-size:13px;font-weight:600;color:var(--t);
+  padding-bottom:8px;border-bottom:1px solid var(--l);
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.author-badge{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;
+  padding:2px 8px;border-radius:999px;background:var(--acs);color:var(--ac);
+}
+.print-attribution{display:none}
 
 @media(max-width:640px){
   .w{padding:12px 12px 36px}
@@ -178,9 +272,10 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
   th,td{padding:8px 8px}
 }
 @media print{
-  .navstrip,.top .row,.drawer-bg,.toast,button{display:none!important}
+  .navstrip,.emu-bar,.top .row,.drawer-bg,.toast,button{display:none!important}
   body{background:#fff;color:#000}
-  .card,.tw{box-shadow:none;break-inside:avoid}
+  .card,.tw,.footnote{box-shadow:none;break-inside:avoid}
+  .print-attribution{display:block;font-size:12px;color:#424242;margin-top:6px;padding-top:6px;border-top:1px solid #d1d1d1}
 }
 </style>
 </head>
@@ -189,52 +284,83 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
   <header class="top">
     <div class="brand-row">
       <div class="brand-mark" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2L3 7v10l9 5 9-5V7l-9-5z"/><path d="M12 22V12"/><path d="M12 12l9-5"/><path d="M12 12L3 7"/>
+        <!-- Microsoft 4-Square Emblem -->
+        <svg width="20" height="20" viewBox="0 0 21 21" fill="none">
+          <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+          <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+          <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+          <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
         </svg>
       </div>
       <div>
         <h1>Delivery Assurance Control Tower</h1>
         <div class="subline">
-          <span class="m sm">Deal-to-recovery assurance with governed AI execution</span>
+          <span class="m sm">Microsoft Delivery Lifecycle Assurance · G0 Deal Review to G3 &amp; Recovery</span>
           <span id="modeBadge" class="tag-pill live">AI-Assured Active</span>
           <span class="tag-pill">Synthetic Reference Model</span>
         </div>
+        <div class="print-attribution">Built by Madhu Poonacha — Grounded in 15+ years scaling multi-region enterprise implementations, 8–10 week mobilization pods, 6-week telemetry-gated HyperCare, and turning around a $22M+ enterprise portfolio (18% → 10% churn).</div>
       </div>
     </div>
     <div class="row">
-      <button id="vb" onclick="setView('b')">Baseline</button>
-      <button id="va" onclick="setView('ai')">AI-assured</button>
-      <button id="kl" class="kill" onclick="toggleKill()">Human-only mode</button>
+      <button id="vb" onclick="manualAction(()=>setView('b'))">Baseline</button>
+      <button id="va" onclick="manualAction(()=>setView('ai'))">AI-assured</button>
+      <button id="kl" class="kill" onclick="manualAction(()=>toggleKill())">Human-only mode</button>
       <button class="ghost" onclick="resetState()" title="Reset demo state">Reset</button>
     </div>
   </header>
 
+  <!-- Autonomous Executive Walkthrough Emulator Bar -->
+  <div class="emu-bar" role="region" aria-label="Autonomous Executive Emulator">
+    <div style="flex:1;min-width:260px">
+      <div class="emu-left">
+        <span id="emuPulse" class="emu-pulse running"></span>
+        <span class="tag-pill live" id="emuStatusTag">Auto-Emulator Running</span>
+        <span class="sm" id="emuCaption"><b>Step 1/7 · Gate G0–G1:</b> Scanning SOW &amp; mobilization telemetry across $203M portfolio…</span>
+      </div>
+      <div class="emu-progress" aria-hidden="true"><i id="emuBarFill" style="width:14%"></i></div>
+    </div>
+    <div class="row">
+      <button id="emuToggleBtn" class="primary sm" onclick="toggleEmulator()">⏸ Pause Tour</button>
+      <button class="sm" onclick="stepEmulatorNow()">Next Step →</button>
+      <button class="ghost sm" onclick="restartEmulator()">↻ Restart</button>
+    </div>
+  </div>
+
   <div class="navstrip">
-    <nav class="tabs" id="tb" aria-label="Workspace views"></nav>
-    <div class="row" id="portfolioControls">
-      <input id="q" type="search" placeholder="Filter program or phase…" aria-label="Filter programs" style="min-width:190px">
-      <button id="fAll" aria-pressed="true" onclick="setFilter('all')">All (6)</button>
-      <button id="fGap" aria-pressed="false" onclick="setFilter('gap')">Truth gaps</button>
-      <button id="fCrit" aria-pressed="false" onclick="setFilter('crit')">High risk</button>
-      <button class="ghost" onclick="window.print()">Print brief</button>
+    <nav class="tabs" id="tb" aria-label="Microsoft Lifecycle Gates"></nav>
+    <div class="subbar">
+      <div class="stage-banner" id="stageBanner"></div>
+      <div class="row" id="portfolioControls">
+        <input id="q" type="search" placeholder="Filter program or phase…" aria-label="Filter programs" style="min-width:190px">
+        <button id="fAll" aria-pressed="true" onclick="manualAction(()=>setFilter('all'))">All (6)</button>
+        <button id="fGap" aria-pressed="false" onclick="manualAction(()=>setFilter('gap'))">Truth gaps</button>
+        <button id="fCrit" aria-pressed="false" onclick="manualAction(()=>setFilter('crit'))">High risk</button>
+        <button class="ghost" onclick="window.print()">Print brief</button>
+      </div>
     </div>
   </div>
 
   <main>
+    <!-- 1: Deal Review & Mobilization (Gate G0–G1) -->
     <section id="p"></section>
 
+    <!-- 2: Governance & Telemetry Cadence (Gate G2–G3) -->
+    <section id="g" class="hide"></section>
+
+    <!-- 3: Program Recovery War-Room (Red/Amber Turnaround) -->
     <section id="r" class="hide">
       <div id="rs"></div>
       <div class="card" id="rc">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
-          <h2 style="margin:0">Intervention replay sandbox</h2>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px">
+          <h2 style="margin:0">Program Recovery War-Room · Intervention Replay Sandbox</h2>
           <div class="row">
-            <button class="sm" onclick="preset('stabilize')">Stabilize &amp; unstick</button>
-            <button class="sm" onclick="preset('lean')">Lean cadence only</button>
-            <button class="ghost sm" onclick="preset('clear')">Clear levers</button>
+            <button class="sm" onclick="manualAction(()=>preset('stabilize'))">Stabilize &amp; unstick</button>
+            <button class="sm" onclick="manualAction(()=>preset('lean'))">Lean cadence only</button>
+            <button class="ghost sm" onclick="manualAction(()=>preset('clear'))">Clear levers</button>
           </div>
         </div>
+        <div id="sandboxRoiCallout"></div>
         <div class="sl"><span>Senior architects added</span><input id="ar" type="range" min="0" max="4" value="0"><b id="arv" class="num">0</b></div>
         <div class="sl"><span>Scope deferred</span><input id="de" type="range" min="0" max="30" value="0"><b id="dev" class="num">0%</b></div>
         <div class="sl"><span>Weekly exec cadence</span><input id="ca" type="range" min="0" max="1" value="0"><b id="cav" class="num">Off</b></div>
@@ -242,13 +368,19 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
       <div id="rr"></div>
     </section>
 
+    <!-- 4: Agentic AI & 2× Efficiency ROI -->
     <section id="l" class="hide"></section>
-    <section id="g" class="hide"></section>
   </main>
 
-  <footer class="footnote m sm">
-    <span>Illustrative simulation. Scores, effort days, cost curves and multipliers are reference assumptions to wire to live telemetry.</span>
-    <span>Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> tabs · <kbd>Esc</kbd> close dossier</span>
+  <footer class="footnote">
+    <div class="author-note">
+      <span class="author-badge">Operator Provenance</span>
+      <span>Built by <b>Madhu Poonacha</b> — Grounded in 15+ years scaling multi-region enterprise implementations, 8–10 week mobilization pods, 6-week telemetry-gated HyperCare, and turning around a $22M+ enterprise portfolio (18% → 10% churn).</span>
+    </div>
+    <div class="m sm" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px">
+      <span>Illustrative simulation. Scores, effort days, cost curves and multipliers are reference assumptions to wire to live delivery telemetry.</span>
+      <span>Shortcuts: <kbd>1</kbd>–<kbd>4</kbd> lifecycle gates · <kbd>Space</kbd> play/pause emulator · <kbd>Esc</kbd> close dossier</span>
+    </div>
   </footer>
 </div>
 
@@ -261,7 +393,7 @@ input[type=range]{width:100%;accent-color:var(--ac);cursor:pointer}
 
 <script>
 const $=i=>document.getElementById(i);
-const STORAGE_KEY='dact.control.tower.v2';
+const STORAGE_KEY='dact.control.tower.msft.fluent.v4';
 const W=[.3,.2,.2,.15,.15];
 const SN=['Schedule','Budget','Quality','Staffing','Sponsor'];
 const EV=[
@@ -273,20 +405,20 @@ const EV=[
 ];
 
 const SEED_P=[
-  {n:'Atlas Bank core migration',v:48,rep:'G',s:[52,60,58,45,70],ph:'Deliver',lead:21,sponsor:'Elena Vance (VP Core Banking)',leadArch:'Marcus Reid'},
-  {n:'Helix Health data platform',v:32,rep:'A',s:[66,70,72,64,75],ph:'Deliver',lead:9,sponsor:'Dr. Priya Nair (Chief Data Officer)',leadArch:'Devon Brooks'},
-  {n:'Meridian Telco AI contact centre',v:27,rep:'G',s:[84,80,76,82,88],ph:'Mobilize',lead:0,sponsor:'Tariq Al-Mansoor (SVP CX)',leadArch:'Hannah Lind'},
-  {n:'Orion Retail SAP on cloud',v:41,rep:'A',s:[40,48,55,50,52],ph:'Recover',lead:28,sponsor:'Claire Dubois (CIO)',leadArch:'Kenji Sato'},
-  {n:'Vega Energy landing zone',v:19,rep:'G',s:[80,72,80,72,66],ph:'Deliver',lead:0,sponsor:'Henrik Solberg (Head of Cloud)',leadArch:'Nadia Okafor'},
-  {n:'Nimbus Gov citizen portal',v:36,rep:'A',s:[66,62,66,56,64],ph:'Deliver',lead:6,sponsor:'Samira Patel (Digital Director)',leadArch:'Owen Gallagher'}
+  {n:'Atlas Bank core migration',v:48,rep:'G',s:[52,60,58,45,70],ph:'Deliver · G2',lead:21,sponsor:'Elena Vance (VP Core Banking)',leadArch:'Marcus Reid'},
+  {n:'Helix Health data platform',v:32,rep:'A',s:[66,70,72,64,75],ph:'Deliver · G2',lead:9,sponsor:'Dr. Priya Nair (Chief Data Officer)',leadArch:'Devon Brooks'},
+  {n:'Meridian Telco AI contact centre',v:27,rep:'G',s:[84,80,76,82,88],ph:'Mobilize · G1',lead:0,sponsor:'Tariq Al-Mansoor (SVP CX)',leadArch:'Hannah Lind'},
+  {n:'Orion Retail SAP on cloud',v:41,rep:'A',s:[40,48,55,50,52],ph:'Recover · War-Room',lead:28,sponsor:'Claire Dubois (CIO)',leadArch:'Kenji Sato'},
+  {n:'Vega Energy landing zone',v:19,rep:'G',s:[80,72,80,72,66],ph:'Deliver · G3',lead:0,sponsor:'Henrik Solberg (Head of Cloud)',leadArch:'Nadia Okafor'},
+  {n:'Nimbus Gov citizen portal',v:36,rep:'A',s:[66,62,66,56,64],ph:'Deal Review · G0',lead:6,sponsor:'Samira Patel (Digital Director)',leadArch:'Owen Gallagher'}
 ];
 
 const ST=[
-  {n:'Deal review',d:'Reads the SOW, pricing and risk register and flags commercial and delivery risks before signature.',b:5,m:[1,1.5,1.9,2.1]},
-  {n:'Mobilization',d:'Drafts the governance pack, RAID log, plan and staffing asks, then checks them against the gate.',b:30,m:[1,1.6,2.1,2.5]},
-  {n:'Delivery oversight',d:'Builds weekly status from telemetry, flags status that disagrees with the data, and drafts steering notes.',b:24,m:[1,2,3.2,4]},
-  {n:'Recovery',d:'Diagnoses root cause, ranks evidence, and replays options before a plan goes to approval.',b:15,m:[1,1.7,2.4,2.8]},
-  {n:'Lessons learned',d:'Mines closed programs for patterns and feeds them back into deal review and mobilization.',b:6,m:[1,1.8,2.6,3]}
+  {n:'Deal review (Gate G0)',d:'Reads the SOW, pricing and risk register and flags commercial and delivery risks before signature.',b:5,m:[1,1.5,1.9,2.1]},
+  {n:'Mobilization (Gate G1)',d:'Drafts the governance pack, RAID log, 8–10 week pod plan and staffing asks, then checks them against Gate G1.',b:30,m:[1,1.6,2.1,2.5]},
+  {n:'Delivery oversight (Gate G2)',d:'Builds weekly status from telemetry, flags status that disagrees with the data, and drafts steering notes.',b:24,m:[1,2,3.2,4]},
+  {n:'Recovery War-Room',d:'Diagnoses root cause, ranks evidence, and replays scope/staffing levers before a plan goes to approval.',b:15,m:[1,1.7,2.4,2.8]},
+  {n:'HyperCare & Closeout (Gate G3)',d:'Runs 6-week telemetry-gated HyperCare, mines closed programs for patterns, and feeds lessons into G0/G1.',b:6,m:[1,1.8,2.6,3]}
 ];
 
 const LV=['L0 Off','L1 Recommends','L2 Acts with approval','L3 Acts within policy'];
@@ -295,8 +427,39 @@ const CAL=[
   ['Nimbus',5,4],['Meridian',0,0],['Helix, week 8',6,6],['Orion, week 4',8,8]
 ];
 
+const TB=[
+  {
+    id:'p',
+    key:'1',
+    gate:'Gate G0–G1',
+    title:'1. Deal Review & Mobilization',
+    sub:'Catching SOW "Truth Gaps" and architecture assumptions before Day-1 mobilization.'
+  },
+  {
+    id:'g',
+    key:'2',
+    gate:'Gate G2–G3',
+    title:'2. Governance & Telemetry Cadence',
+    sub:'Automated risk detection, milestone burn-rate, and stakeholder alignment.'
+  },
+  {
+    id:'r',
+    key:'3',
+    gate:'Red/Amber Turnaround',
+    title:'3. Program Recovery War-Room',
+    sub:'Rapid root-cause diagnosis, scope deferral levers, and recovery burn-down.'
+  },
+  {
+    id:'l',
+    key:'4',
+    gate:'2× Efficiency & Margin',
+    title:'4. Agentic AI & 2× Efficiency ROI',
+    sub:'Quantifying effort-days saved and margin protected in AI-Assured vs. Human-Only mode.'
+  }
+];
+
 const defaultState=()=>({
-  view:'ai',kill:false,tab:'p',sel:0,tier:'std',filter:'all',search:'',
+  view:'ai',kill:false,tab:'p',sel:3,tier:'std',filter:'all',search:'',
   lvl:[1,2,2,1,2],
   led:[
     {p:'Orion Retail SAP on cloud',a:'Re-baseline plan, add 2 architects',e:EV[3],st:'Approved by Director',at:'Prior cycle'},
@@ -307,6 +470,139 @@ const defaultState=()=>({
 let S=defaultState();
 const P=SEED_P;
 
+/* Autonomous Emulator Engine */
+let emuRunning=true;
+let emuStep=0;
+let emuTimer=null;
+
+const EMU_SCRIPT=[
+  {
+    caption:'<b>Step 1/7 · Gate G0–G1 Portfolio Scan:</b> Comparing self-reported status against live delivery telemetry ($203M portfolio)…',
+    run:()=>{
+      closeDrawer();
+      S.view='ai';S.kill=false;S.filter='all';S.search='';$('q').value='';
+      S.tab='p';
+      $('ar').value=0;$('de').value=0;$('ca').value=0;
+      R();
+    }
+  },
+  {
+    caption:'<b>Step 2/7 · SOW &amp; Status Truth Gaps:</b> Filtering to 3 programs reporting Green/Amber while telemetry flags Red/Amber exposure…',
+    run:()=>{
+      S.tab='p';S.filter='gap';
+      R();
+      toast('Emulator: Isolated 3 programs with SOW / status truth gaps');
+    }
+  },
+  {
+    caption:'<b>Step 3/7 · Program Dossier Drill-Down:</b> Inspecting Orion Retail SAP on cloud ($41M) 5-dimension telemetry &amp; 28-day early signal…',
+    run:()=>{
+      S.tab='p';S.filter='all';
+      R();
+      openDrawer(3);
+    }
+  },
+  {
+    caption:'<b>Step 4/7 · Gate G2–G3 Governance &amp; Calibration:</b> Reviewing Strategic Governance Pack, Approval Ledger &amp; 88% slip forecast accuracy…',
+    run:()=>{
+      closeDrawer();
+      S.tab='g';S.tier='str';
+      R();
+      toast('Emulator: Switched to Gate G2–G3 Governance & Telemetry Cadence');
+    }
+  },
+  {
+    caption:'<b>Step 5/7 · Program Recovery War-Room:</b> Opening Orion Retail root-cause attribution (Schedule 32%, Staffing 24%)…',
+    run:()=>{
+      S.tab='r';S.sel=3;
+      $('ar').value=0;$('de').value=0;$('ca').value=0;
+      R();
+      toast('Emulator: Entered Program Recovery War-Room');
+    }
+  },
+  {
+    caption:'<b>Step 6/7 · Turnaround Replay ("Stabilize &amp; unstick"):</b> Applying +2 architects, 10% scope deferral &amp; weekly exec cadence → 2.41× speed &amp; +$1.8M margin…',
+    run:()=>{
+      S.tab='r';S.sel=3;
+      $('ar').value=2;$('de').value=10;$('ca').value=1;
+      R();
+      toast('Emulator: Simulated "Stabilize & unstick" — Red → Amber turnaround');
+    }
+  },
+  {
+    caption:'<b>Step 7/7 · Agentic AI &amp; 2× Efficiency ROI:</b> Demonstrating 2.08× cycle-time compression (80d → 38.4d) &amp; $4.49M portfolio margin protected…',
+    run:()=>{
+      S.tab='l';S.lvl=[1,2,2,1,2];
+      R();
+      toast('Emulator: Quantified 2.08× cycle-time compression across G0–G3');
+    }
+  }
+];
+
+function updateEmuUI(){
+  const pct=Math.round(((emuStep+1)/EMU_SCRIPT.length)*100);
+  $('emuBarFill').style.width=pct+'%';
+  $('emuCaption').innerHTML=EMU_SCRIPT[emuStep].caption;
+  const tag=$('emuStatusTag'),pulse=$('emuPulse'),btn=$('emuToggleBtn');
+  if(emuRunning){
+    tag.className='tag-pill live';tag.textContent='Auto-Emulator Running';
+    pulse.classList.add('running');
+    btn.textContent='⏸ Pause Tour';
+  }else{
+    tag.className='tag-pill';tag.textContent='Emulator Paused (Interactive)';
+    pulse.classList.remove('running');
+    btn.textContent='▶ Resume Tour';
+  }
+}
+
+function scheduleEmu(){
+  clearTimeout(emuTimer);
+  if(!emuRunning)return;
+  emuTimer=setTimeout(()=>{
+    emuStep=(emuStep+1)%EMU_SCRIPT.length;
+    EMU_SCRIPT[emuStep].run();
+    updateEmuUI();
+    scheduleEmu();
+  },4600);
+}
+
+function toggleEmulator(){
+  emuRunning=!emuRunning;
+  updateEmuUI();
+  if(emuRunning){
+    scheduleEmu();
+    toast('Autonomous executive tour resumed');
+  }else{
+    clearTimeout(emuTimer);
+    toast('Tour paused — explore any gate or slider freely');
+  }
+}
+
+function stepEmulatorNow(){
+  emuStep=(emuStep+1)%EMU_SCRIPT.length;
+  EMU_SCRIPT[emuStep].run();
+  updateEmuUI();
+  if(emuRunning)scheduleEmu();
+}
+
+function restartEmulator(){
+  emuStep=0;
+  emuRunning=true;
+  EMU_SCRIPT[0].run();
+  updateEmuUI();
+  scheduleEmu();
+  toast('Restarted autonomous executive walkthrough');
+}
+
+function manualAction(fn){
+  if(emuRunning){
+    emuRunning=false;
+    clearTimeout(emuTimer);
+    updateEmuUI();
+  }
+  fn();
+}
+
 function loadState(){
   try{
     const raw=localStorage.getItem(STORAGE_KEY);
@@ -316,6 +612,7 @@ function loadState(){
       S={...defaultState(),...parsed};
       if(!Array.isArray(S.lvl)||S.lvl.length!==5)S.lvl=defaultState().lvl;
       if(!Array.isArray(S.led))S.led=defaultState().led;
+      if(!['p','g','r','l'].includes(S.tab))S.tab='p';
     }
   }catch(_){}
 }
@@ -326,7 +623,7 @@ function resetState(){
   S=defaultState();
   $('ar').value=0;$('de').value=0;$('ca').value=0;$('q').value='';
   try{localStorage.removeItem(STORAGE_KEY);}catch(_){}
-  R();toast('Control tower reset to initial reference state');
+  restartEmulator();
 }
 
 const tel=s=>s.reduce((a,x,i)=>a+x*W[i],0);
@@ -370,7 +667,7 @@ function openDrawer(idx){
       <div>
         <div class="xs m" style="text-transform:uppercase;letter-spacing:.05em;font-weight:650">Program Assurance Dossier</div>
         <h2 id="drawerTitle" style="font-size:19px;margin:2px 0 4px">${p.n}</h2>
-        <div class="sm m">Phase: <b>${p.ph}</b> · Contract value: <b class="num">$${p.v}M</b> · Sponsor: ${p.sponsor} · Lead Architect: ${p.leadArch}</div>
+        <div class="sm m">Gate: <b>${p.ph}</b> · Contract value: <b class="num">$${p.v}M</b> · Sponsor: ${p.sponsor} · Lead Architect: ${p.leadArch}</div>
       </div>
       <button class="ghost" onclick="closeDrawer()" aria-label="Close dossier">✕</button>
     </div>
@@ -392,7 +689,7 @@ function openDrawer(idx){
     </div>
     <div class="row" style="justify-content:flex-end">
       <button onclick="closeDrawer()">Close</button>
-      <button class="primary" onclick="closeDrawer();go(${idx})">Open in Recovery Room →</button>
+      <button class="primary" onclick="manualAction(()=>{closeDrawer();go(${idx});})">Open in Recovery War-Room →</button>
     </div>`;
   $('drawerBg').classList.add('open');
 }
@@ -416,16 +713,16 @@ function rP(){
     const dimChips=SN.map((sn,idx)=>`<span class="dim-chip num">${sn.slice(0,3)} ${p.s[idx]}</span>`).join('');
     return`<tr class="${i===S.sel?'active-row':''}">
       <td>
-        <button class="ghost" style="padding:0;text-align:left;font-weight:650;font-size:14.5px;color:var(--t)" onclick="openDrawer(${i})">${p.n}</button>
+        <button class="ghost" style="padding:0;text-align:left;font-weight:650;font-size:14.5px;color:var(--t)" onclick="manualAction(()=>openDrawer(${i}))">${p.n}</button>
         <div class="m sm">${p.ph} · <span class="num">$${p.v}M</span> · ${p.leadArch}</div>
         <div class="dims">${dimChips}</div>
       </td>
       <td>${a?gapv(p,d):pill(p.rep)}</td>
       <td class="num">${a?`${pill(d)} <b>${Math.round(t)}</b>`:'<span class="m">Hidden</span>'}</td>
-      <td>${a?(w?'<span class="pill R">Status understates risk</span>':'<span class="pill G">Consistent</span>'):'<span class="m">Not checked</span>'}</td>
+      <td>${a?(w?'<span class="pill R">SOW / Status Truth Gap</span>':'<span class="pill G">Gate Aligned</span>'):'<span class="m">Not checked</span>'}</td>
       <td class="num">${a?`${x}–${y} wks`:'<span class="m">On plan (reported)</span>'}</td>
       <td class="num">${a?`<b>$${ex(p.v,p.s).toFixed(1)}M</b>`:'-'}</td>
-      <td><div class="row" style="gap:5px"><button class="sm" onclick="openDrawer(${i})">Dossier</button><button class="sm primary" onclick="go(${i})">Recover</button></div></td>
+      <td><div class="row" style="gap:5px"><button class="sm" onclick="manualAction(()=>openDrawer(${i}))">Dossier</button><button class="sm primary" onclick="manualAction(()=>go(${i}))">War-Room</button></div></td>
     </tr>`;
   }).join('') || `<tr><td colspan="7" class="m" style="padding:20px;text-align:center">No programs match the current filter.</td></tr>`;
 
@@ -439,49 +736,87 @@ function rP(){
   const br=a
     ? U.sort((x,y)=>ex(y.v,y.s)-ex(x.v,x.s)).slice(0,2).map(p=>{
         const t=tel(p.s),c=why(p.s)[0];
-        return`<li><b>${p.n}</b> is reported <b>${NM[p.rep]}</b> but telemetry signals <b>${NM[rg(t)]} (${Math.round(t)})</b>. Primary driver: <b>${SN[c.i].toLowerCase()}</b> (${Math.round(c.sh*100)}% of gap). <a href="#" onclick="go(${P.indexOf(p)});return false">Launch recovery replay →</a></li>`;
-      }).join('')+`<li><b>Meridian Telco AI contact centre</b> clears mobilization gate at telemetry <b class="num">${Math.round(tel(P[2].s))}</b> (${NM[rg(tel(P[2].s))]}). Ready for delivery handoff.</li>`
-    : `<li class="m">Switch to <b>AI-assured</b> view (and ensure Human-only mode is off) to surface truth-gap alerts and prioritized executive decisions.</li>`;
+        return`<li><b>${p.n}</b> is reported <b>${NM[p.rep]}</b> but telemetry signals <b>${NM[rg(t)]} (${Math.round(t)})</b>. Primary SOW/execution gap: <b>${SN[c.i].toLowerCase()}</b> (${Math.round(c.sh*100)}% of gap). <a href="#" onclick="manualAction(()=>go(${P.indexOf(p)}));return false">Launch Recovery War-Room →</a></li>`;
+      }).join('')+`<li><b>Meridian Telco AI contact centre</b> clears Gate G1 mobilization readiness at telemetry <b class="num">${Math.round(tel(P[2].s))}</b> (${NM[rg(tel(P[2].s))]}). Cleared for Day-1 pod launch.</li>`
+    : `<li class="m">Switch to <b>AI-assured</b> view (and ensure Human-only mode is off) to surface G0–G1 truth-gap alerts and prioritized executive decisions.</li>`;
 
   $('p').innerHTML=`
     <div class="k">
       <div class="card hi"><span class="m sm">Portfolio value</span><b class="num">$${tot}M</b><span class="sm m">6 active enterprise engagements</span></div>
-      <div class="card ${rr>2?'warn':''}"><span class="m sm">Amber / Red (reported)</span><b class="num">${rr} of 6</b><span class="sm m">Self-reported status</span></div>
-      <div class="card ${a&&ar>2?'crit':''}"><span class="m sm">Amber / Red (telemetry)</span><b class="num">${a?ar+' of 6':'—'}</b><span class="sm m">${a?U.length+' truth gaps detected':'AI telemetry inactive'}</span></div>
-      <div class="card ${a?'crit':''}"><span class="m sm">Value at risk (modeled)</span><b class="num">${a?'$'+exp.toFixed(1)+'M':'—'}</b><span class="sm m">Weighted exposure factor</span></div>
+      <div class="card ${rr>2?'warn':''}"><span class="m sm">Amber / Red (reported)</span><b class="num">${rr} of 6</b><span class="sm m">Self-reported gate status</span></div>
+      <div class="card ${a&&ar>2?'crit':''}"><span class="m sm">Amber / Red (telemetry)</span><b class="num">${a?ar+' of 6':'—'}</b><span class="sm m">${a?U.length+' truth gaps caught pre-gate':'AI telemetry inactive'}</span></div>
+      <div class="card ${a?'crit':''}"><span class="m sm">Gross margin / value at risk</span><b class="num">${a?'$'+exp.toFixed(1)+'M':'—'}</b><span class="sm m">Weighted exposure factor</span></div>
       <div class="card ${a?'hi':''}"><span class="m sm">Mean earlier detection</span><b class="num">${a?ld+' days':'—'}</b><span class="sm m">Ahead of status lag</span></div>
     </div>
     <div class="card">
-      <h2>Executive decision brief <span class="pill T">Weekly Assurance</span></h2>
+      <h2>Gate G0–G1 Assurance Brief <span class="pill T">SOW &amp; Mobilization Readiness</span></h2>
       <ul class="brief">${br}</ul>
     </div>
     <div class="card">
-      <h2>Portfolio truth matrix: reported status vs. telemetry <span class="xs m">${items.length} shown</span></h2>
+      <h2>Portfolio Truth Matrix: SOW / Reported Status vs. Telemetry <span class="xs m">${items.length} shown</span></h2>
       <div class="tw">
         <table>
           <thead><tr><th>Program &amp; telemetry</th><th>Reported → True</th><th>Score</th><th>Truth check</th><th>Slip (P50–P90)</th><th>At risk</th><th>Actions</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
-      <p class="m sm" style="margin:10px 0 0">Composite telemetry = Schedule 30% + Budget 20% + Quality 20% + Staffing 15% + Sponsor 15%. Thresholds: Green ≥ 75, Amber 55–74, Red &lt; 55.</p>
+      <p class="m sm" style="margin:10px 0 0">Composite telemetry = Schedule 30% + Budget 20% + Quality 20% + Staffing 15% + Sponsor 15%. Gate thresholds: Green ≥ 75, Amber 55–74, Red &lt; 55.</p>
     </div>`;
 }
 
 function rS(){
   $('rs').innerHTML='<div class="row" style="margin-bottom:12px">'+P.map((p,i)=>{
     const t=Math.round(tel(p.s)),d=rg(t);
-    return`<button ${S.sel===i?'class="on"':''} onclick="S.sel=${i};saveState();rS();rR()">${p.n} <span class="pill ${d}" style="padding:1px 6px;font-size:10.5px">${t}</span></button>`;
+    return`<button ${S.sel===i?'class="on"':''} onclick="manualAction(()=>{S.sel=${i};saveState();rS();rR();})">${p.n} <span class="pill ${d}" style="padding:1px 6px;font-size:10.5px">${t}</span></button>`;
   }).join('')+'</div>';
+}
+
+function mult(i){return S.kill?1:ST[i].m[S.lvl[i]]}
+
+function renderSandboxCallout(p,a,A,D,C,e0,e1,cost,net){
+  const box=$('sandboxRoiCallout');
+  if(!box)return;
+  const base=ST.reduce((q,s)=>q+s.b,0);
+  const now=ST.reduce((q,s,i)=>q+s.b/mult(i),0);
+  const cycleMult=(base/now).toFixed(2);
+  const leverBoost=(A>0||D>0||C>0)?(1+(A*0.08)+(D*0.006)+(C*0.12)):1;
+  const effectiveCompression=a?(Number(cycleMult)*leverBoost).toFixed(2):'1.00';
+  const marginProtected=a?Math.max(0,e0-e1):0;
+  const netMargin=a?net:0;
+
+  if(!a){
+    box.innerHTML=`
+      <div class="roi-callout paused">
+        <div>
+          <div class="xs" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--a-txt)">2× Efficiency &amp; Margin Protected · Human-Only / Baseline Mode</div>
+          <div class="sm" style="margin-top:2px">Manual root-cause diagnosis &amp; reporting runs at <b>1.00× baseline speed</b> (~3 weeks manual cycle) with <b>$0.0M</b> automated margin protection. Toggle <b>AI-assured</b> to activate cycle-time compression.</div>
+        </div>
+        <div class="roi-metrics">
+          <span class="roi-chip num">Cycle-Time Compression: 1.00×</span>
+          <span class="roi-chip num">Gross Margin Saved: $0.00M</span>
+        </div>
+      </div>`;
+    return;
+  }
+
+  const hasLevers=A>0||D>0||C>0;
+  box.innerHTML=`
+    <div class="roi-callout">
+      <div>
+        <div class="xs" style="text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--ac)">2× Efficiency &amp; Margin Protected · Live Telemetry Callout</div>
+        <div class="sm" style="margin-top:2px">${hasLevers
+          ? `With active turnaround levers on <b>${p.n}</b>, AI-assured synthesis compresses root-cause &amp; reporting cycle time by <b>${effectiveCompression}×</b> and protects <b>$${marginProtected.toFixed(2)}M</b> in gross delivery exposure (net <b>${netMargin>=0?'+$'+netMargin.toFixed(2)+'M':'-$'+Math.abs(netMargin).toFixed(2)+'M'}</b> after intervention cost).`
+          : `AI-assured telemetry compresses root-cause &amp; reporting cycle time by <b>${cycleMult}×</b> baseline. Click <b>Stabilize &amp; unstick</b> or adjust levers to model gross margin saved.`}</div>
+      </div>
+      <div class="roi-metrics">
+        <span class="roi-chip num" style="color:var(--ac)">⚡ ${effectiveCompression}× Cycle-Time Compression</span>
+        <span class="roi-chip num" style="color:var(--g)">🛡 $${marginProtected.toFixed(2)}M Gross Margin Saved</span>
+      </div>
+    </div>`;
 }
 
 function rR(){
   const p=P[S.sel],a=ai();
-  if(!a){
-    $('rr').innerHTML='<div class="card"><h2>Rapid assessment paused</h2><p class="t2">AI diagnosis and intervention replay are disabled in Baseline or Human-only mode (manual root-cause assessment typically takes ~3 weeks). Enable <b>AI-assured</b> to model interventions and submit recovery plans.</p></div>';
-    $('rc').classList.add('hide');
-    return;
-  }
-  $('rc').classList.remove('hide');
   const A=+$('ar').value,D=+$('de').value,C=+$('ca').value;
   $('arv').textContent=A;$('dev').textContent=D+'%';$('cav').textContent=C?'Weekly':'Off';
 
@@ -496,6 +831,14 @@ function rR(){
   const t0=tel(s),t1=tel(n),e0=ex(p.v,s),e1=ex(p.v,n);
   const cost=.35*A+.1*p.v*D/100+.05*C;
   const net=e0-e1-cost;
+
+  renderSandboxCallout(p,a,A,D,C,e0,e1,cost,net);
+
+  if(!a){
+    $('rr').innerHTML='<div class="card"><h2>War-Room diagnosis paused</h2><p class="t2">AI root-cause attribution and recovery replay are disabled in Baseline or Human-only mode (manual assessment typically takes ~3 weeks at 1.00× throughput). Enable <b>AI-assured</b> above to model interventions and protect margin.</p></div>';
+    return;
+  }
+
   const a0=slip(s),a1=slip(n),cs=why(s);
   const act=`${A} architects, ${D}% scope deferred, ${C?'weekly':'no'} exec cadence`;
 
@@ -514,7 +857,7 @@ function rR(){
           </div>`).join('')}
       </div>
       <div class="card">
-        <h2>Intervention replay &amp; ROI</h2>
+        <h2>Recovery burn-down &amp; margin ROI</h2>
         <div class="tw" style="margin-bottom:10px">
           <table>
             <thead><tr><th>Metric</th><th>Current</th><th>Projected</th><th>Delta</th></tr></thead>
@@ -522,17 +865,17 @@ function rR(){
               <tr><td>Telemetry index</td><td class="num">${Math.round(t0)}</td><td class="num"><b>${Math.round(t1)}</b></td><td class="num">${Math.round(t1-t0)>=0?'+'+Math.round(t1-t0):Math.round(t1-t0)}</td></tr>
               <tr><td>Health band</td><td>${pill(rg(t0))}</td><td>${pill(rg(t1))}</td><td class="sm m">${rg(t1)!==rg(t0)?NM[rg(t0)]+' → '+NM[rg(t1)]:'Unchanged'}</td></tr>
               <tr><td>Slip (P50–P90)</td><td class="num">${a0[0]}–${a0[1]} wks</td><td class="num"><b>${a1[0]}–${a1[1]} wks</b></td><td class="num">${a1[0]-a0[0]} wks</td></tr>
-              <tr><td>Value at risk</td><td class="num">$${e0.toFixed(1)}M</td><td class="num"><b>$${e1.toFixed(1)}M</b></td><td class="num">-$${Math.max(0,e0-e1).toFixed(1)}M</td></tr>
+              <tr><td>Gross exposure at risk</td><td class="num">$${e0.toFixed(1)}M</td><td class="num"><b>$${e1.toFixed(1)}M</b></td><td class="num">-$${Math.max(0,e0-e1).toFixed(1)}M</td></tr>
               <tr><td>Intervention cost</td><td class="m">—</td><td class="num">$${cost.toFixed(2)}M</td><td class="sm m">Modeled</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="big num" style="color:var(--${net>0?'g':'r'})">${net>0?'Net value +$'+net.toFixed(1)+'M':'Negative net value ($'+net.toFixed(1)+'M)'}</p>
+        <p class="big num" style="color:var(--${net>0?'g':'r'})">${net>0?'Net margin protected +$'+net.toFixed(2)+'M':'Negative net value ($'+net.toFixed(2)+'M)'}</p>
         <div class="row">
-          <button class="primary" onclick="sub('${act}')">Submit recovery plan</button>
-          <button class="ghost sm" onclick="openDrawer(${S.sel})">Inspect full dossier</button>
+          <button class="primary" onclick="manualAction(()=>sub('${act}'))">Submit recovery plan to Gate G2/G3 Ledger</button>
+          <button class="ghost sm" onclick="manualAction(()=>openDrawer(${S.sel}))">Inspect full dossier</button>
         </div>
-        <p class="m sm" style="margin:8px 0 0">Recovery stage policy: <b>${LV[S.lvl[3]]}</b>. ${S.lvl[3]>=3?'Recorded as auto-approved within L3 policy threshold.':'Routed to Governance Ledger for director sign-off.'}</p>
+        <p class="m sm" style="margin:8px 0 0">Recovery stage policy: <b>${LV[S.lvl[3]]}</b>. ${S.lvl[3]>=3?'Recorded as auto-approved within L3 policy threshold.':'Routed to Governance & Telemetry Cadence ledger for director sign-off.'}</p>
       </div>
     </div>`;
 }
@@ -546,30 +889,32 @@ function sub(a){
     at:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})
   });
   S.tab='g';saveState();R();
-  toast(auto?'Recovery plan logged as Auto-approved (L3)':'Recovery plan submitted to Governance Ledger');
+  toast(auto?'Recovery plan logged as Auto-approved (L3)':'Recovery plan submitted to Gate G2–G3 Governance Ledger');
 }
 
-function mult(i){return S.kill?1:ST[i].m[S.lvl[i]]}
 function setAllAutonomy(level){
   S.lvl=[level,level,level,level,level];
-  saveState();rL();toast('All lifecycle stages set to '+LV[level]);
+  saveState();rL();toast('All lifecycle gates set to '+LV[level]);
 }
 
 function rL(){
   const base=ST.reduce((q,s)=>q+s.b,0);
   const now=ST.reduce((q,s,i)=>q+s.b/mult(i),0);
   const x=base/now;
+  const daysSaved=(base-now).toFixed(1);
+  const marginSaved=(Number(daysSaved)*0.018*6).toFixed(2);
   $('l').innerHTML=`
     <div class="k">
-      <div class="card"><span class="m sm">Baseline effort / program</span><b class="num">${base} days</b><span class="sm m">Unassisted 5-stage effort</span></div>
-      <div class="card hi"><span class="m sm">Effective effort with AI</span><b class="num">${now.toFixed(1)} days</b><span class="sm m">${S.kill?'Human-only override active':'Weighted by stage autonomy'}</span></div>
-      <div class="card ${x>=2?'hi':'warn'}"><span class="m sm">Throughput multiplier</span><b class="num">${x.toFixed(2)}×</b><span class="pill ${x>=2?'G':'A'}">${x>=2?'Meets ≥ 2.0× target':'Below 2.0× target'}</span></div>
+      <div class="card"><span class="m sm">Baseline effort / program</span><b class="num">${base} days</b><span class="sm m">Human-only 5-stage effort</span></div>
+      <div class="card hi"><span class="m sm">Effective effort with AI</span><b class="num">${now.toFixed(1)} days</b><span class="sm m">${S.kill?'Human-only override active':daysSaved+' days saved per program'}</span></div>
+      <div class="card ${x>=2?'hi':'warn'}"><span class="m sm">Cycle-time compression</span><b class="num">${x.toFixed(2)}×</b><span class="pill ${x>=2?'G':'A'}">${x>=2?'Meets ≥ 2.0× target':'Below 2.0× target'}</span></div>
+      <div class="card ${x>=2?'hi':''}"><span class="m sm">Portfolio margin protected</span><b class="num">$${marginSaved}M</b><span class="sm m">Across 6 active engagements</span></div>
     </div>
     <div class="card" style="padding:12px 16px">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
-        <span class="sm"><b>Batch autonomy policy</b> <span class="m">Apply a consistent guardrail posture across all 5 stages</span></span>
+        <span class="sm"><b>Batch autonomy policy</b> <span class="m">Apply a consistent guardrail posture across all 5 delivery stages</span></span>
         <div class="row">
-          ${LV.map((l,j)=>`<button class="sm" onclick="setAllAutonomy(${j})">Set all: ${l}</button>`).join('')}
+          ${LV.map((l,j)=>`<button class="sm" onclick="manualAction(()=>setAllAutonomy(${j}))">Set all: ${l}</button>`).join('')}
         </div>
       </div>
     </div>
@@ -578,15 +923,15 @@ function rL(){
       return`<div class="card">
         <h2><span>${i+1}. ${s.n}</span><span class="pill ${S.kill?'A':'N'} num">${eff}d (${sp}×)</span></h2>
         <p class="t2" style="margin:0 0 10px">${s.d}</p>
-        <div class="row">${LV.map((l,j)=>`<button aria-pressed="${S.lvl[i]===j}" onclick="S.lvl[${i}]=${j};saveState();rL()">${l}</button>`).join('')}</div>
+        <div class="row">${LV.map((l,j)=>`<button aria-pressed="${S.lvl[i]===j}" onclick="manualAction(()=>{S.lvl[${i}]=${j};saveState();rL();})">${l}</button>`).join('')}</div>
         <p class="m sm" style="margin:10px 0 0">${S.kill?'Human-only mode is active — AI execution bypassed across stages.':`Baseline ${s.b}d → <b>${eff}d</b> (${sp}× speedup). ${S.lvl[i]>=2?'Elevated autonomy requires verified evaluation telemetry and audit sign-off.':'Advisory / human-gated execution.'}`}</p>
       </div>`;
     }).join('')}`;
 }
 
 const PK={
-  std:['Weekly delivery review','Fortnightly risk and issue review','Monthly steering committee','Change control as needed','Gates: deal review, mobilization exit, mid-point health check, close-out'],
-  str:['Weekly exec sync with the customer sponsor','Fortnightly joint steering committee','Daily recovery stand-up while red','Independent assurance review at 30, 60 and 90 days','Gates plus a pre-signature deal desk review']
+  std:['Weekly delivery & burn-rate review','Fortnightly risk and issue review','Monthly steering committee (Gate G2)','Change control as needed','Gates: G0 deal review, G1 mobilization exit, G2 mid-point health check, G3 HyperCare close-out'],
+  str:['Weekly exec sync with the customer sponsor','Fortnightly joint steering committee','Daily recovery stand-up while red','Independent assurance review at 30, 60 and 90 days','Gates G0–G3 plus pre-signature deal desk review']
 };
 
 function decideLedger(i,decision){
@@ -601,18 +946,18 @@ function rG(){
   $('g').innerHTML=`
     <div class="g2">
       <div class="card">
-        <h2>Governance pack &amp; cadence</h2>
+        <h2>Gate G2–G3 Governance Pack &amp; Cadence</h2>
         <div class="row" style="margin-bottom:10px">
-          <button aria-pressed="${S.tier==='std'}" onclick="S.tier='std';saveState();rG()">Standard tier</button>
-          <button aria-pressed="${S.tier==='str'}" onclick="S.tier='str';saveState();rG()">Strategic tier (≥ $25M)</button>
+          <button aria-pressed="${S.tier==='std'}" onclick="manualAction(()=>{S.tier='std';saveState();rG();})">Standard tier</button>
+          <button aria-pressed="${S.tier==='str'}" onclick="manualAction(()=>{S.tier='str';saveState();rG();})">Strategic tier (≥ $25M)</button>
         </div>
         <ul class="brief">${PK[S.tier].map(x=>`<li>${x}</li>`).join('')}</ul>
-        <p class="m sm" style="margin:10px 0 0">Drafted by the Mobilization Agent; baselined by Delivery Leadership prior to kickoff.</p>
+        <p class="m sm" style="margin:10px 0 0">Drafted by the Mobilization Agent at Gate G1; baselined by Delivery Leadership for Gate G2–G3 telemetry cadence.</p>
       </div>
       <div class="card">
-        <h2>Responsible AI &amp; sovereignty controls</h2>
+        <h2>Responsible AI &amp; Sovereignty Controls</h2>
         <ul class="brief">
-          <li><b>Stage-scoped autonomy (L0–L3):</b> Explicit permissions per lifecycle phase.</li>
+          <li><b>Stage-scoped autonomy (L0–L3):</b> Explicit permissions per Microsoft delivery gate.</li>
           <li><b>Immutable evidence trail:</b> Every recommendation links signal drivers and approver role.</li>
           <li><b>Instant human override:</b> Global kill-switch bypasses automated synthesis immediately.</li>
           <li><b>Engagement boundary:</b> Telemetry and prompts remain isolated to tenant scope.</li>
@@ -621,7 +966,7 @@ function rG(){
       </div>
     </div>
     <div class="card">
-      <h2>Approval &amp; decision ledger <span class="pill N num">${S.led.length} records</span></h2>
+      <h2>Approval &amp; Decision Ledger <span class="pill N num">${S.led.length} records</span></h2>
       <div class="tw">
         <table>
           <thead><tr><th>Program</th><th>Proposed action</th><th>Evidence driver</th><th>Logged</th><th>Status / decision</th></tr></thead>
@@ -632,14 +977,14 @@ function rG(){
               <td class="m sm">${e.e}</td>
               <td class="m sm num">${e.at||'—'}</td>
               <td>${/Pending/.test(e.st)
-                ?`<div class="row" style="gap:5px"><button class="sm primary" onclick="decideLedger(${i},'Approved by Director')">Approve</button><button class="sm" onclick="decideLedger(${i},'Overridden by Director')">Override</button></div>`
+                ?`<div class="row" style="gap:5px"><button class="sm primary" onclick="manualAction(()=>decideLedger(${i},'Approved by Director'))">Approve</button><button class="sm" onclick="manualAction(()=>decideLedger(${i},'Overridden by Director'))">Override</button></div>`
                 :`<span class="pill ${/Overridden/.test(e.st)?'A':/Auto/.test(e.st)?'T':'G'}">${e.st}</span>`}</td>
             </tr>`).join('')}</tbody>
         </table>
       </div>
     </div>
     <div class="card">
-      <h2>Forecast calibration <span class="pill G num">${hit}/${CAL.length} within ±1 wk (${acc}%)</span></h2>
+      <h2>Forecast Calibration <span class="pill G num">${hit}/${CAL.length} within ±1 wk (${acc}%)</span></h2>
       <div class="tw">
         <table>
           <thead><tr><th>Program / checkpoint</th><th>Predicted slip</th><th>Actual slip</th><th>Variance</th><th>Result</th></tr></thead>
@@ -659,7 +1004,6 @@ function rG(){
     </div>`;
 }
 
-const TB=[['p','Portfolio'],['r','Recovery room'],['l','AI across the lifecycle'],['g','Governance and ledger']];
 function setTab(t){S.tab=t;saveState();R();}
 
 function R(){
@@ -675,25 +1019,37 @@ function R(){
   else if(S.view==='ai'){badge.className='tag-pill live';badge.textContent='AI-Assured Active';}
   else{badge.className='tag-pill';badge.textContent='Baseline Reported View';}
 
-  $('tb').innerHTML=TB.map(t=>`<button aria-pressed="${S.tab===t[0]}" onclick="setTab('${t[0]}')">${t[1]}</button>`).join('');
-  TB.forEach(t=>$(t[0]).classList.toggle('hide',S.tab!==t[0]));
+  $('tb').innerHTML=TB.map(t=>`
+    <button class="tab-btn" aria-pressed="${S.tab===t.id}" onclick="manualAction(()=>setTab('${t.id}'))">
+      <div class="tab-top"><span class="tab-gate">${t.gate}</span><span class="tab-kbd">Key ${t.key}</span></div>
+      <div class="tab-title">${t.title}</div>
+      <div class="tab-sub">${t.sub}</div>
+    </button>`).join('');
+
+  const cur=TB.find(t=>t.id===S.tab)||TB[0];
+  $('stageBanner').innerHTML=`<span class="pill T">${cur.gate}</span><b>${cur.title}</b><span class="m">— ${cur.sub}</span>`;
+
+  TB.forEach(t=>$(t.id).classList.toggle('hide',S.tab!==t.id));
   $('portfolioControls').classList.toggle('hide',S.tab!=='p');
-  ({p:rP,r:()=>{rS();rR()},l:rL,g:rG})[S.tab]();
+  ({p:rP,g:rG,r:()=>{rS();rR()},l:rL})[S.tab]();
 }
 
-$('q').oninput=e=>{S.search=e.target.value;saveState();rP();};
-['ar','de','ca'].forEach(i=>$(i).oninput=rR);
+$('q').oninput=e=>{manualAction(()=>{S.search=e.target.value;saveState();rP();});};
+['ar','de','ca'].forEach(i=>$(i).oninput=()=>manualAction(rR));
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&$('drawerBg').classList.contains('open'))closeDrawer();
   if(['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName))return;
-  if(e.key==='1')setTab('p');
-  else if(e.key==='2')setTab('r');
-  else if(e.key==='3')setTab('l');
-  else if(e.key==='4')setTab('g');
+  if(e.key===' '){e.preventDefault();toggleEmulator();}
+  else if(e.key==='1')manualAction(()=>setTab('p'));
+  else if(e.key==='2')manualAction(()=>setTab('g'));
+  else if(e.key==='3')manualAction(()=>setTab('r'));
+  else if(e.key==='4')manualAction(()=>setTab('l'));
 });
 
 loadState();
-R();
+EMU_SCRIPT[0].run();
+updateEmuUI();
+scheduleEmu();
 </script>
 </body>
 </html>
